@@ -1,0 +1,48 @@
+{
+  "bandeau": {
+    "titre": "Espace VTT des Bois Noirs",
+    "accroche": "Sentiers forestiers, crêtes et panoramas entre Allier, Loire et Puy-de-Dôme."
+  },
+  "presentation": {
+    "titre": "Le massif des Bois Noirs",
+    "paragraphes": [
+      "Aux confins de l'Allier, de la Loire et du Puy-de-Dôme, le massif des Bois Noirs culmine au puy de Montoncel. Ses grandes forêts de sapins et de hêtres, ses cols et ses villages offrent un terrain de jeu varié pour le VTT.",
+      "Texte à compléter : histoire de l'espace VTT, esprit des parcours, points de départ, services proposés…"
+    ],
+    "image": "media/passerelle.jpg",
+    "legendeImage": "Vététistes sur une passerelle en forêt"
+  },
+  "actualites": [
+    {
+      "date": "2026-11-30",
+      "titre": "Mise en ligne de la carte des parcours",
+      "texte": "Retrouvez tous les parcours sur une carte interactive, avec leur profil altimétrique, leurs points d'intérêt et le fichier GPX à télécharger."
+    }
+  ],
+  "infos": [
+    {
+      "titre": "Accès et départs",
+      "texte": "À compléter : points de départ, parkings, accès en voiture ou en train."
+    },
+    {
+      "titre": "Couleurs des parcours",
+      "texte": "La couleur de chaque parcours dépend de son dénivelé positif : vert, bleu, rouge, noir, du plus facile au plus exigeant."
+    },
+    {
+      "titre": "Avant de partir",
+      "texte": "Casque obligatoire, eau, nourriture, kit de réparation et téléphone chargé. Prévenez un proche de votre itinéraire. En montagne, la météo change vite."
+    },
+    {
+      "titre": "Respect des lieux",
+      "texte": "Les sentiers traversent des forêts exploitées et des propriétés privées : restez sur les tracés, refermez les barrières, respectez les autres usagers et les périodes de chasse."
+    }
+  ],
+  "partenaires": [],
+  "contact": {
+    "texte": "Une question sur les parcours ou l'espace VTT ? Contactez-nous.",
+    "adresse": "À compléter",
+    "telephone": "",
+    "email": "",
+    "facebook": ""
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "site": {
+    "nom": "Espace VTT des Bois Noirs",
+    "sousTitre": "Parcours VTT du massif des Bois Noirs — Allier, Loire, Puy-de-Dôme",
+    "centre": [
+      45.85,
+      3.72
+    ],
+    "zoom": 11,
+    "seuilsDenivele": [
+      400,
+      800,
+      1300
+    ]
+  },
+  "parcours": [
+    {
+      "id": "bno-30km",
+      "nom": "BNO 30 km",
+      "gpx": "gpx/bno-30km.gpx",
+      "depart": "",
+      "balisage": "",
+      "description": "Description à compléter."
+    },
+    {
+      "id": "c-est-pas-fun",
+      "nom": "C'est pas fun",
+      "gpx": "gpx/c-est-pas-fun.gpx",
+      "depart": "",
+      "balisage": "",
+      "description": "Passe par le col de la Charme, le puy de Montoncel et la forêt des Bois Noirs. Description à compléter."
+    },
+    {
+      "id": "arconsat-24",
+      "numero": 24,
+      "nom": "Arconsat",
+      "gpx": "gpx/arconsat-24.gpx",
+      "depart": "",
+      "balisage": "",
+      "description": "Description à compléter."
+    },
+    {
+      "id": "baff-45km",
+      "nom": "BAFF 45 km",
+      "gpx": "gpx/baff-45km.gpx",
+      "depart": "",
+      "balisage": "",
+      "description": "Description à compléter."
+    },
+    {
+      "id": "baff-65km",
+      "nom": "BAFF 65 km",
+      "gpx": "gpx/baff-65km.gpx",
+      "depart": "",
+      "balisage": "",
+      "description": "Description à compléter."
+    }
+  ]
+}

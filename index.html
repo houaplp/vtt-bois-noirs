@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace VTT des Bois Noirs</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#accueil">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40 L18 14 L26 28 L32 20 L44 40 Z" fill="currentColor"/><path d="M18 14 L22 21 L15 21 Z" fill="#fff" opacity=".85"/></svg>
+    <span><strong id="site-nom">Espace VTT des Bois Noirs</strong><small id="site-sous-titre"></small></span>
+  </a>
+  <nav class="menu" aria-label="Menu principal">
+    <a href="#accueil" data-vue="accueil">Accueil</a>
+    <a href="#carte" data-vue="carte">Carte des parcours</a>
+    <a href="#infos" data-vue="infos">Infos pratiques</a>
+    <a href="#contact" data-vue="contact">Contact</a>
+  </nav>
+</header>
+
+<!-- ===== Vue accueil ===== -->
+<div id="vue-accueil" class="vue-accueil">
+  <section class="hero" id="hero">
+    <video id="hero-video" class="hero-video" autoplay muted loop playsinline preload="auto" poster="media/bandeau.jpg" aria-hidden="true"></video>
+    <div class="hero-voile"></div>
+    <div class="hero-contenu">
+      <h1 id="hero-titre">Espace VTT des Bois Noirs</h1>
+      <p class="hero-accroche" id="hero-accroche"></p>
+      <ul class="hero-chiffres" id="hero-chiffres"></ul>
+      <div class="hero-actions">
+        <a class="bouton clair" href="#carte">Voir la carte des parcours</a>
+        <a class="bouton contour" href="#les-parcours">Choisir un parcours</a>
+      </div>
+    </div>
+    <button class="hero-pause" id="hero-pause" type="button" aria-label="Mettre la vidéo en pause">❚❚</button>
+  </section>
+
+  <section class="section" id="les-parcours">
+    <div class="conteneur">
+      <h2 class="titre-section">Les parcours</h2>
+      <p class="intro-section">Toutes les boucles avec leur distance, leur dénivelé et leur profil. Cliquez pour voir la fiche détaillée.</p>
+      <div class="cartes" id="cartes-parcours"></div>
+      <p class="centre"><a class="bouton" href="#carte">Voir tous les parcours sur la carte</a></p>
+    </div>
+  </section>
+
+  <section class="section bande-foret" id="presentation" hidden>
+    <div class="conteneur presentation">
+      <div>
+        <h2 class="titre-section" id="pres-titre"></h2>
+        <div id="pres-texte"></div>
+      </div>
+      <img id="pres-image" alt="" loading="lazy">
+    </div>
+  </section>
+
+  <section class="section" id="actualites" hidden>
+    <div class="conteneur">
+      <h2 class="titre-section">Actualités</h2>
+      <div class="actus" id="liste-actus"></div>
+    </div>
+  </section>
+
+  <section class="section bande-claire" id="infos" hidden>
+    <div class="conteneur">
+      <h2 class="titre-section">Infos pratiques</h2>
+      <div class="infos-grille" id="liste-infos"></div>
+    </div>
+  </section>
+
+  <section class="section" id="partenaires" hidden>
+    <div class="conteneur">
+      <h2 class="titre-section">Merci à nos partenaires</h2>
+      <ul class="partenaires" id="liste-partenaires"></ul>
+    </div>
+  </section>
+
+  <section class="section bande-foret" id="contact" hidden>
+    <div class="conteneur contact" id="bloc-contact"></div>
+  </section>
+</div>
+
+<!-- ===== Vue carte : tous les parcours ===== -->
+<main id="vue-carte" class="vue-carte" hidden>
+  <aside class="panneau">
+    <p class="totaux" id="totaux"></p>
+    <div class="filtres" id="filtres" role="group" aria-label="Filtrer par difficulté"></div>
+    <p class="legende" id="legende"></p>
+    <input id="recherche" type="search" placeholder="Rechercher un parcours, un départ…" aria-label="Rechercher">
+    <ul class="liste" id="liste"></ul>
+    <p class="astuce">Astuce : glissez un fichier .gpx sur la carte pour le prévisualiser.</p>
+  </aside>
+  <div class="carte-wrap">
+    <div id="carte"></div>
+    <div class="depot" id="depot">Déposez votre fichier GPX</div>
+  </div>
+</main>
+
+<!-- ===== Vue détail d'un parcours ===== -->
+<section id="vue-detail" class="vue-detail" hidden>
+  <div class="detail-tete">
+    <a href="#carte" class="retour">← Tous les parcours</a>
+    <div class="titre-ligne">
+      <span class="pastille" id="d-pastille"></span>
+      <h1 id="d-nom"></h1>
+    </div>
+    <p class="d-meta" id="d-meta"></p>
+  </div>
+  <div class="detail-grille">
+    <div class="minicarte-wrap"><div id="minicarte"></div></div>
+    <div class="infos">
+      <dl class="stats" id="d-stats"></dl>
+      <p class="d-desc" id="d-desc"></p>
+      <p class="d-poi" id="d-poi" hidden></p>
+      <div class="actions">
+        <a class="bouton" id="d-gpx" download>Télécharger le GPX</a>
+        <a class="bouton secondaire" id="d-osm" target="_blank" rel="noopener">Ouvrir dans OpenStreetMap</a>
+      </div>
+    </div>
+  </div>
+  <div class="profil-bloc">
+    <h2>Profil altimétrique</h2>
+    <div class="fig" id="profil"><svg id="profil-svg"></svg><div class="bulle" id="bulle" hidden></div></div>
+    <p class="legende legende-pente" id="legende-pente"></p>
+  </div>
+</section>
+
+<p class="erreur" id="erreur" hidden></p>
+
+<footer class="pied">
+  <span id="pied-nom">Espace VTT des Bois Noirs</span> ·
+  Fonds de carte © <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a> ·
+  Les durées sont des estimations indicatives.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
