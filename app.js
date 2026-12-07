@@ -466,9 +466,9 @@
       /* [reels.length, reels.length > 1 ? 'parcours' : 'parcours'],
       [fmtInt(km), 'km de pistes'],
       [fmtInt(dp), 'm de dénivelé cumulé'], Corrigé LP */
-      [80, reels.length > 1 ? 'parcours' : 'parcours'],
-      [1500, 'km de pistes'],
-      [40000, 'm de dénivelé cumulé'],
+      [78, reels.length > 1 ? 'parcours' : 'parcours'],
+      [1600, 'km de pistes'],
+      [45214, 'm de dénivelé cumulé'],
     ].map(([v, l]) => `<li><b>${v}</b>${l}</li>`).join('');
 
     $('cartes-parcours').innerHTML = reels.map(p => {
