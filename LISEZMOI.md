@@ -1,4 +1,4 @@
-# Site des parcours — Espace VTT des Bois Noirs
+# Site des parcours — Espace VTT-FFC du Massif des Bois Noirs
 
 Site statique (HTML/CSS/JS, sans base de données) : carte de tous les parcours à partir de fichiers GPX,
 puis fiche détaillée par parcours (mini-carte OpenStreetMap, profil altimétrique interactif, distance,
@@ -7,11 +7,15 @@ dénivelés, altitudes, durée estimée, téléchargement du GPX).
 ## Contenu
 
 ```
-index.html       la page
+index.html       la page principale : accueil, carte des parcours, fiches des circuits
+manifestations.html, ecole.html   les pages « Manifestations » et « École VTT des Bois Noirs »
+rubriques.js     le script de ces deux pages (sans carte)
 style.css        la mise en forme
 app.js           la logique (lecture GPX, calculs, carte, profil)
 parcours.json    la liste des parcours
 accueil.json     les textes de la page d'accueil (accroche, présentation, actualités, infos, partenaires, contact)
+ecole.json       la rubrique « École VTT des Bois Noirs » (agenda, compétitions, réseaux sociaux, contact)
+manifestations.json  la rubrique « Manifestations » (un onglet par manifestation)
 gpx/             les fichiers GPX
 media/           vidéo du bandeau (bandeau.mp4, bandeau-mobile.mp4), son image fixe (bandeau.jpg), photos
 ```
@@ -129,7 +133,8 @@ tracés viennent des GPX.
 - À partir du zoom `traces` : les tracés.
 - À partir du zoom `fleches` : les flèches de sens.
 
-Seuils réglables dans `parcours.json` → `site.zooms` (par défaut `{ "pastilles": 11, "traces": 13, "fleches": 14 }`).
+Seuils réglables dans `parcours.json` → `site.zooms` (réglage actuel `{ "pastilles": 9.5, "traces": 13, "fleches": 14 }` ; les demi-niveaux sont acceptés).
+La carte s'ouvre cadrée sur tous les points de départ, au moins au zoom `pastilles`.
 Pour repère : zoom 10 ≈ tout le massif, 13 ≈ une commune, 15 ≈ quelques rues.
 Au survol d'un circuit dans la liste, son tracé s'affiche même quand les tracés sont masqués.
 Seuls les circuits dont le GPX est en ligne apparaissent sur la carte (le point de départ est lu dans le GPX).
@@ -198,3 +203,40 @@ Une fois la clé obtenue, la coller dans `parcours.json` :
 Le choix « Carte IGN 1/25 000 » apparaît alors dans le sélecteur de fond. Tant que le champ est vide,
 il n'apparaît pas. Attention : la clé est visible par quiconque regarde le code du site ; à réserver
 à une clé prévue pour cet usage web (restreinte au domaine du site si cartes.gouv.fr le permet).
+
+## École VTT des Bois Noirs (`ecole.json`)
+
+Page `ecole.html`, 4 onglets (adresses `ecole.html#agenda`, `ecole.html#competitions`,
+`ecole.html#reseaux`, `ecole.html#contact`). Un onglet vide affiche un message du type « Aucun rendez-vous
+annoncé pour le moment ».
+
+```json
+"agenda": [
+  { "date": "2027-03-14", "heure": "14 h", "titre": "Séance découverte", "lieu": "Lavoine", "texte": "…", "lien": "https://…" }
+],
+"competitions": [
+  { "date": "2027-05-16", "dateFin": "2027-05-17", "titre": "…", "lieu": "…", "categorie": "XC",
+    "lien": "https://… (inscription)", "resultats": "https://… (après l'épreuve)" }
+],
+"reseaux": [ { "nom": "Facebook", "url": "https://www.facebook.com/…", "texte": "Actualités de l'école" } ],
+"contact": { "texte": "…", "responsable": "…", "adresse": "…", "telephone": "…", "email": "…" }
+```
+
+Les dates s'écrivent `AAAA-MM-JJ`. Les rendez-vous passés passent automatiquement dans un bloc
+repliable « Rendez-vous passés ». Seuls les liens commençant par `https://` (ou `http://`) sont affichés.
+
+## Manifestations (`manifestations.json`)
+
+Page `manifestations.html`, un onglet par manifestation (adresse `manifestations.html#<id>`). Pour en ajouter
+une, copier le bloc de la Randonnée Bois Noirs Oxygène et changer son `id` (sans espace ni accent).
+
+- `date`, `dateFin`, `lieu`, `paragraphes` (liste de textes), `infos` (encarts titre + texte),
+  `parcours` (nom, distance en km, dénivelé en m, `gpx` facultatif → bouton de téléchargement),
+  `lienInscription`, `lienPage`, `contact`. Tout champ vide est masqué.
+- Les GPX des manifestations vont dans `gpx/manifestations/`.
+
+## Mise à jour du site et cache des navigateurs
+
+Les pages appellent `style.css?v=…`, `app.js?v=…` et `rubriques.js?v=…`. Quand un de ces fichiers change,
+changer ce numéro dans les trois pages HTML (même valeur partout) et redéposer le tout ensemble :
+les visiteurs chargent alors forcément les bons fichiers, sans vider leur cache.

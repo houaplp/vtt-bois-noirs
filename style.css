@@ -266,3 +266,125 @@ h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0
 .d-departs strong{color:var(--encre)}
 .d-departs a{color:#1d7a3a;font-weight:600}
 @media (max-width:600px){.index-departs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-20px}.index-departs a{flex:none}}
+
+/* ===== Bandeau vidéo : logo Destination Grand'R à gauche, nom de l'espace au centre ===== */
+.hero{align-items:center}
+.hero-contenu{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr) minmax(150px,220px);align-items:center;gap:24px;max-width:1400px;padding:clamp(40px,6vh,72px) max(3vw,20px)}
+.hero-dga{display:flex;flex-direction:column;align-items:center;gap:12px;align-self:center}
+.hero-dga-logo{display:block;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.hero-dga-logo img{display:block;width:100%;max-width:190px;height:auto}
+.hero-dga p{margin:0;display:flex;flex-direction:column;align-items:center;font:700 22px/1.1 "Barlow Condensed",Barlow,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.hero-dga p span:nth-child(2){color:#9fd3a8}
+.hero-centre{grid-column:2;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero h1{font-size:clamp(36px,5vw,70px);line-height:1;max-width:16ch;margin:0 auto}
+.hero-accroche{margin:16px auto 24px}
+.hero-chiffres{justify-content:center}
+.hero-chiffres li{align-items:center}
+.hero-actions{justify-content:center}
+@media (max-width:960px){
+  .hero-contenu{grid-template-columns:1fr;gap:18px}
+  .hero-centre{grid-column:1}
+  .hero-dga{flex-direction:row;justify-content:center;gap:14px}
+  .hero-dga-logo{padding:8px 10px}
+  .hero-dga-logo img{max-width:130px}
+  .hero-dga p{font-size:17px;align-items:flex-start}
+}
+
+/* logo en blanc directement sur la vidéo (comme ambertvtt.fr) */
+.hero-dga{gap:8px}
+.hero-dga-membre{font:600 15px/1 Barlow,sans-serif;color:#e8efe9;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+img.hero-dga-logo{display:block;width:100%;max-width:210px;height:auto;background:none;padding:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 2px 8px rgba(0,0,0,.55))}
+.hero-dga p{margin-top:4px}
+@media (max-width:960px){img.hero-dga-logo{max-width:140px}.hero-dga{flex-wrap:wrap}.hero-dga-membre{flex-basis:100%;text-align:center}}
+
+/* ===== Mini-carte de la fiche : bouton « pleine page » ===== */
+.bouton-plein{position:absolute;left:12px;bottom:12px;z-index:1000;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:var(--foret);color:#fff;font:600 15px Barlow,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.3);cursor:pointer}
+.bouton-plein:hover{background:var(--foret-2)}
+.bouton-plein:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bouton-plein svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bouton-plein .ico-reduire,.minicarte-wrap.plein .bouton-plein .ico-agrandir{display:none}
+.minicarte-wrap.plein .bouton-plein .ico-reduire{display:block}
+.plein-titre{display:none}
+.minicarte-wrap.plein{position:fixed;inset:0;z-index:3000;border:0;border-radius:0;min-height:0;background:#dfe5dc}
+.minicarte-wrap.plein .bouton-plein{left:auto;right:12px;top:12px;bottom:auto;background:var(--accent);color:var(--foret)}
+.minicarte-wrap.plein .plein-titre{display:block;position:absolute;z-index:1000;top:12px;left:60px;right:230px;margin:0;padding:8px 14px;background:rgba(23,38,29,.88);color:#fff;border-radius:10px;font:700 18px/1.2 "Barlow Condensed",Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:max-content;max-width:calc(100% - 290px)}
+.minicarte-wrap.plein .leaflet-top.leaflet-right{top:60px}
+body.sans-defilement{overflow:hidden}
+@media (max-width:600px){.minicarte-wrap.plein .plein-titre{top:auto;bottom:12px;left:12px;right:12px;max-width:none;width:auto;font-size:16px}.bouton-plein span{font-size:14px}}
+.chargement-carte{position:absolute;z-index:1000;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;background:rgba(23,38,29,.88);color:#fff;font-weight:600;padding:12px 18px;border-radius:10px}
+/* la grille de la vue carte ne doit pas s'étirer à la hauteur de la liste (106 lignes) :
+   une seule rangée, de la hauteur de l'écran ; la liste défile dans son panneau */
+@media (min-width:861px){
+  .vue-carte{flex:none;grid-template-rows:minmax(0,1fr);height:calc(100vh - 70px);height:calc(100dvh - 70px);min-height:480px}
+  .vue-carte .panneau{min-height:0;height:auto;max-height:100%;overflow:hidden}
+  .vue-carte .liste{flex:1;min-height:0;overflow-y:auto}
+  .carte-wrap{min-height:0}
+}
+.depart tr.liaison td.nom a{color:#4f5b53;font-weight:500;text-decoration:underline;text-decoration-color:#e0a800;text-underline-offset:3px}
+
+/* ============ École VTT des Bois Noirs ============ */
+.vue-ecole{flex:1}
+.ecole-tete{background:var(--foret);color:#e9efe9;padding:clamp(32px,5vw,56px) max(4vw,20px) clamp(24px,4vw,40px)}
+.ecole-tete h1{font-size:clamp(34px,5vw,54px);text-transform:uppercase;color:#fff;margin:0 0 10px}
+.ecole-tete p{margin:0;max-width:70ch;font-size:17px}
+.ecole-corps{padding:0 max(4vw,20px) clamp(40px,6vw,72px)}
+.onglets{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--ligne);margin:0 0 28px;position:sticky;top:70px;background:var(--fond);z-index:5}
+.onglets a{flex:none;text-decoration:none;color:var(--gris);font-weight:600;font-size:16px;padding:14px 16px;min-height:48px;border-bottom:3px solid transparent;margin-bottom:-2px}
+.onglets a:hover{color:var(--encre)}
+.onglets a[aria-selected=true]{color:var(--foret);border-bottom-color:var(--accent)}
+.onglets a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.panneau-onglet h2{font-size:30px;text-transform:uppercase;margin:0 0 16px}
+.vide-onglet{color:var(--gris);background:#fff;border:1px dashed var(--ligne);border-radius:12px;padding:18px 20px;margin:0}
+.evenements{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.evenement{background:#fff;border:1px solid var(--ligne);border-left:5px solid var(--accent);border-radius:12px;padding:16px 18px}
+.evenement.passe{border-left-color:var(--ligne)}
+.evenement h3{font:700 23px/1.15 "Barlow Condensed",Barlow,sans-serif;margin:4px 0 6px}
+.evenement p{margin:0 0 8px}
+.ev-date{color:var(--foret);font-weight:700}
+.ev-date::first-letter{text-transform:uppercase}
+.ev-lieu{color:var(--gris)}
+.ev-liens{display:flex;flex-wrap:wrap;gap:14px}
+.ev-liens a{font-weight:600;color:var(--foret)}
+.passes{margin-top:24px}
+.passes summary{cursor:pointer;font-weight:600;color:var(--gris);padding:8px 0;min-height:44px}
+.passes .evenements{margin-top:10px}
+.reseaux{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.reseau{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--encre)}
+.reseau:hover{border-color:var(--foret)}
+.reseau strong{font:700 22px/1.1 "Barlow Condensed",Barlow,sans-serif}
+.reseau small{color:var(--gris);overflow-wrap:anywhere}
+.contact-texte{font-size:17px;max-width:65ch}
+.contact-ecole{display:grid;gap:14px;margin:0;max-width:640px}
+.contact-ecole dt{color:var(--gris);font-size:14px}
+.contact-ecole dd{margin:0;font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.contact-ecole a{color:var(--foret)}
+@media (max-width:860px){.onglets{top:0}}
+/* Manifestations */
+.manif-texte{font-size:17px;max-width:70ch}
+.manif-infos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin:18px 0}
+.manif-infos div{background:#fff;border:1px solid var(--ligne);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px}
+.manif-infos dt{color:var(--gris);font-size:14px}
+.manif-infos dd{margin:2px 0 0;font-weight:600}
+.panneau-onglet h3{font:700 24px/1.1 "Barlow Condensed",Barlow,sans-serif;margin:24px 0 10px}
+.manif-parcours{border-collapse:collapse;background:#fff;border:1px solid var(--ligne);border-radius:10px;overflow:hidden;min-width:min(100%,520px)}
+.manif-parcours td{padding:10px 14px;border-top:1px solid #eef1ec}
+.manif-parcours tr:first-child td{border-top:0}
+.manif-parcours .nom{font-weight:600}
+.manif-parcours .km,.manif-parcours .dp{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.manif-parcours a{color:var(--foret);font-weight:600}
+.manif-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.manif-contact{margin-top:16px}
+
+/* ===== En-tête à 6 entrées : plus compact ; la carte s'adapte à sa hauteur réelle ===== */
+.top{gap:6px 20px;padding:10px max(2vw,16px)}
+.brand strong{font-size:24px}
+.menu{gap:2px}
+.menu a{font-size:14.5px;padding:8px 10px;min-height:44px}
+@media (min-width:861px){
+  .vue-carte{height:calc(100vh - var(--haut-entete,70px));height:calc(100dvh - var(--haut-entete,70px))}
+}
+.onglets{top:var(--haut-entete,70px)}
+@media (max-width:860px){.onglets{top:0}}
+/* onglet actif : soulignement visible (la barre d'onglets défile, il ne doit pas déborder) */
+.onglets a{margin-bottom:0;border-bottom:0;box-shadow:inset 0 -3px 0 transparent}
+.onglets a[aria-selected=true]{box-shadow:inset 0 -3px 0 var(--accent)}

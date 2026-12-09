@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>École VTT des Bois Noirs — Espace VTT-FFC du Massif des Bois Noirs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=20261210a">
+</head>
+<body data-page="ecole">
+
+<header class="top">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40 L18 14 L26 28 L32 20 L44 40 Z" fill="currentColor"/><path d="M18 14 L22 21 L15 21 Z" fill="#fff" opacity=".85"/></svg>
+    <span><strong>Espace VTT‑FFC du Massif des Bois Noirs</strong><small>Allier · Loire · Puy-de-Dôme</small></span>
+  </a>
+  <nav class="menu" aria-label="Menu principal">
+    <a href="index.html">Accueil</a>
+    <a href="index.html#carte">Carte des parcours</a>
+    <a href="manifestations.html">Manifestations</a>
+    <a href="ecole.html" aria-current="page">École VTT des Bois Noirs</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="vue-ecole" class="vue-ecole">
+  <div class="ecole-tete">
+    <div class="conteneur">
+      <h1 id="ecole-titre">École VTT des Bois Noirs</h1>
+      <p id="ecole-intro"></p>
+    </div>
+  </div>
+  <div class="conteneur ecole-corps">
+    <nav class="onglets" role="tablist" aria-label="École VTT des Bois Noirs">
+      <a href="#agenda" role="tab" data-onglet="agenda" id="onglet-agenda">Agenda</a>
+      <a href="#competitions" role="tab" data-onglet="competitions" id="onglet-competitions">Compétitions</a>
+      <a href="#reseaux" role="tab" data-onglet="reseaux" id="onglet-reseaux">Réseaux sociaux</a>
+      <a href="#contact" role="tab" data-onglet="contact" id="onglet-contact">Contact</a>
+    </nav>
+    <div class="panneau-onglet" role="tabpanel" id="panneau-agenda" aria-labelledby="onglet-agenda"></div>
+    <div class="panneau-onglet" role="tabpanel" id="panneau-competitions" aria-labelledby="onglet-competitions" hidden></div>
+    <div class="panneau-onglet" role="tabpanel" id="panneau-reseaux" aria-labelledby="onglet-reseaux" hidden></div>
+    <div class="panneau-onglet" role="tabpanel" id="panneau-contact" aria-labelledby="onglet-contact" hidden></div>
+  </div>
+</section>
+
+<p class="erreur" id="erreur" hidden></p>
+
+<footer class="pied">
+  Espace VTT‑FFC du Massif des Bois Noirs · <a href="index.html">Accueil</a> · <a href="index.html#carte">Carte des parcours</a>
+</footer>
+
+<script src="rubriques.js?v=20261210a"></script>
+</body>
+</html>

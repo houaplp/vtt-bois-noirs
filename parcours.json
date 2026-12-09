@@ -1,7 +1,7 @@
 {
   "site": {
-    "nom": "Espace VTT des Bois Noirs",
-    "sousTitre": "Espace VTT/FFC — Allier, Loire, Puy-de-Dôme",
+    "nom": "Espace VTT-FFC du Massif des Bois Noirs",
+    "sousTitre": "Allier · Loire · Puy-de-Dôme",
     "centre": [
       45.85,
       3.72
@@ -9,7 +9,7 @@
     "zoom": 11,
     "cleIgnScan25": "",
     "zooms": {
-      "pastilles": 11,
+      "pastilles": 9.5,
       "traces": 13,
       "fleches": 14
     }

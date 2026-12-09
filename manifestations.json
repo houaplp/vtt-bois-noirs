@@ -1,0 +1,26 @@
+{
+  "titre": "Manifestations",
+  "intro": "Les grands rendez-vous VTT de l'Espace VTT-FFC du Massif des Bois Noirs.",
+  "manifestations": [
+    {
+      "id": "bois-noirs-oxygene",
+      "titre": "Randonnée Bois Noirs Oxygène",
+      "date": "",
+      "dateFin": "",
+      "lieu": "",
+      "paragraphes": [
+        "Texte à compléter : présentation de la randonnée, esprit, public, ravitaillements, accueil…"
+      ],
+      "infos": [
+        { "titre": "Départ", "texte": "À compléter" },
+        { "titre": "Inscriptions", "texte": "À compléter" }
+      ],
+      "parcours": [
+        { "nom": "BNO 30 km", "distance": 30, "denivele": 1030, "gpx": "gpx/manifestations/BNO_30km.gpx" }
+      ],
+      "lienInscription": "",
+      "lienPage": "",
+      "contact": ""
+    }
+  ]
+}

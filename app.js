@@ -1,4 +1,4 @@
-/* Espace VTT des Bois Noirs — carte des parcours à partir de fichiers GPX.
+/* Espace VTT-FFC du Massif des Bois Noirs — carte des parcours à partir de fichiers GPX.
    Données : parcours.json (liste des parcours) + dossier gpx/.            */
 {
   const DIFF = {
@@ -7,6 +7,7 @@
     rouge:  { nom: 'Rouge', niveau: 'difficile',      couleur: '#d8312a' },
     noir:   { nom: 'Noir',  niveau: 'très difficile', couleur: '#1b1b1b' },
     import: { nom: 'GPX importé', niveau: '',         couleur: '#8a4fd8' },
+    liaison: { nom: 'Liaison', niveau: '',            couleur: '#e0a800' },
   };
   for (const d of Object.values(DIFF)) d.label = d.niveau ? `${d.nom} · ${d.niveau}` : d.nom;
   const NIVEAUX = ['vert', 'bleu', 'rouge', 'noir'];
@@ -61,10 +62,20 @@
   }
 
   // élément manquant (index.html pas à jour…) : on prévient dans la console au lieu de tout bloquer
+  const insecableTiret = t => String(t || '').replace(/VTT-FFC/g, 'VTT\u2011FFC'); // « VTT-FFC » jamais coupé
   const $ = id => document.getElementById(id) || (console.warn(`Élément #${id} absent de index.html`), document.createElement('div'));
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmtKm = m => (m / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
   const fmtInt = n => Math.round(n).toLocaleString('fr-FR');
+
+  /* hauteur réelle de l'en-tête (une ou deux lignes selon la largeur) : sert à la hauteur de la carte */
+  {
+    const entete = document.querySelector('.top');
+    const maj = () => document.documentElement.style.setProperty('--haut-entete', (entete?.offsetHeight || 70) + 'px');
+    maj();
+    if (window.ResizeObserver && entete) { const obsEntete = new ResizeObserver(maj); obsEntete.observe(entete); }
+    window.addEventListener('resize', maj);
+  }
 
   /* ---------- Vidéo du bandeau (lancée en premier, indépendamment du reste) ---------- */
   let videoEnPause = false;
@@ -97,6 +108,7 @@
   let site = {};
   let parcours = [];   // circuits avec tracé GPX
   let aVenir = [];     // circuits listés dans parcours.json dont le GPX n'est pas encore déposé
+  let liaisons = [];   // liaisons qui ont un GPX : elles ont leur propre fiche
   let stations = [];   // lieux de départ (parcours.json → stations), avec leurs circuits et liaisons
   const ECLAIR = '<svg viewBox="0 0 10 14" aria-hidden="true"><path d="M6 0 1 8h3.5L3.5 14 9 5.5H5.5Z"/></svg>';
   const libelleStation = st => st.enduro
@@ -105,7 +117,10 @@
   const insecable = t => t.replace(/(\d{2}) (?=\d{2})/g, '$1\u00a0'); // « 04 77 24 85 09 » ne se coupe pas
   // distance affichée : la valeur officielle du tableau si elle existe, sinon celle du GPX (en m)
   const distAff = p => Number.isFinite(p.distance) ? p.distance * 1000 : (p.stats ? p.stats.distance : 0);
-  const stationsDe = p => p.numero == null ? [] : stations.filter(st => st.circuits.includes(p.numero));
+  const stationsDe = p => p.estLiaison
+    ? stations.filter(st => (st.liaisons || []).some(l => l.gpx === p.urlGpx))
+    : p.numero == null ? [] : stations.filter(st => st.circuits.includes(p.numero));
+  const idLiaison = fichier => fichier.split('/').pop().replace(/\.gpx$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
   let filtre = 'tous';
   let mode = 'musculaire'; // filtres selon le niveau musculaire ou VAE
   let nbImports = 0;
@@ -202,7 +217,7 @@
   }
 
   /* ---------- Carte générale ---------- */
-  const carte = L.map('carte', { zoomControl: true });
+  const carte = L.map('carte', { zoomSnap: 0.5, zoomDelta: 1 }); // demi-niveaux : permet de tout cadrer sur un téléphone
   const calques = {};
 
   /* Affichage selon le zoom (seuils réglables dans parcours.json → site.zooms) :
@@ -210,7 +225,7 @@
      - à partir de Z.pastilles : un rond par circuit, à sa couleur, avec son numéro ;
      - à partir de Z.traces    : les tracés ;
      - à partir de Z.fleches   : les flèches de sens.                                  */
-  const Z = { pastilles: 11, traces: 13, fleches: 14 };
+  const Z = { pastilles: 9.5, traces: 13, fleches: 14 };
   const coucheLiaisons = L.layerGroup();
   const coucheCompteurs = L.layerGroup(), couchePastilles = L.layerGroup(),
         coucheTraces = L.layerGroup(), coucheFleches = L.layerGroup();
@@ -310,7 +325,14 @@
   carte.on('zoomend', appliquerZoom);
   // la zone de la carte peut changer de taille après coup (liste remplie, polices, rotation…) :
   // Leaflet doit alors recalculer, sinon une partie reste grise
-  if (window.ResizeObserver) { const obsCarte = new ResizeObserver(() => carte.invalidateSize()); obsCarte.observe($('carte')); }
+  if (window.ResizeObserver) {
+    const obsCarte = new ResizeObserver(() => {
+      carte.invalidateSize();
+      const el = $('carte'), d = dernierCadrage;
+      if (d && Date.now() - d.t < 1500 && (el.clientWidth !== d.w || el.clientHeight !== d.h)) cadrerTout();
+    });
+    obsCarte.observe($('carte'));
+  }
 
   function surligner(id, oui) {
     const c = calques[id];
@@ -397,11 +419,37 @@
     $('totaux').innerHTML = `<b>${n}</b> parcours · <b>${fmtInt(km / 1000)}</b> km de parcours`;
   }
 
-  function cadrerTout() {
-    const g = L.featureGroup(visibles().map(p => calques[p.id].trace));
-    if (g.getLayers().length) carte.fitBounds(g.getBounds(), { padding: [30, 30] });
-    else if (site.centre) carte.setView(site.centre, site.zoom || 12);
+  // vue d'ouverture : cadrée sur les points de départ, à un zoom où les ronds numérotés
+  // des circuits sont visibles (au moins Z.pastilles)
+  // zoom (par demi-niveaux) auquel les départs tiennent dans une zone de w × h pixels,
+  // calculé directement (projection Web Mercator) plutôt que via la mesure interne de Leaflet,
+  // peu fiable sur une carte qui vient d'apparaître
+  function zoomPour(b, w, h, marge) {
+    const y = lat => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
+    const fx = Math.max((b.getEast() - b.getWest()) / 360, 1e-6);
+    const fy = Math.max((y(b.getNorth()) - y(b.getSouth())) / (2 * Math.PI), 1e-6);
+    const z = Math.min(Math.log2(Math.max(w - marge, 50) / (256 * fx)), Math.log2(Math.max(h - marge, 50) / (256 * fy)));
+    return Math.floor(z * 2) / 2;
   }
+  let chargementFini = false;
+  function cadrerTout() {
+    const departs = visibles().map(p => calques[p.id].depart);
+    if (!departs.length) {
+      if (!chargementFini) return;            // circuits pas encore chargés : on cadrera à la fin du chargement
+      if (site.centre) carte.setView(site.centre, site.zoom || 12, { animate: false });
+      return;
+    }
+    const el = $('carte');
+    const w = el.clientWidth, h = el.clientHeight;
+    if (!w || !h) return;                     // carte pas encore affichée
+    const b = L.latLngBounds(departs);
+    // marge de 120 px : les couronnes de ronds numérotés débordent d'environ 55 px autour d'un départ
+    const z = Math.min(Math.max(zoomPour(b, w, h, 120), Z.pastilles), 15);
+    carte.invalidateSize({ pan: false });
+    carte.setView(b.getCenter(), z, { animate: false });
+    dernierCadrage = { w, h, t: Date.now() };
+  }
+  let dernierCadrage = null;
 
   $('filtres').addEventListener('click', e => {
     const b = e.target.closest('button[data-f]');
@@ -430,14 +478,58 @@
       try {
         const texte = await chargerGpx(fichier);
         if (!texte) return;
-        const ll = lireGPX(texte).pts.map(q => [q.lat, q.lon]);
+        const lu = lireGPX(texte);
+        const ll = lu.pts.map(q => [q.lat, q.lon]);
+        const tousNoms = [...noms];
+        // fiche de la liaison (mêmes infos qu'un circuit : tracé, distance, profil, GPX)
+        const premiere = stations.flatMap(st => st.liaisons || []).find(l => l.gpx === fichier) || {};
+        const stats = calculer(lu.pts);
+        if (Number.isFinite(premiere.denivele)) stats.dPlus = premiere.denivele;
+        if (Number.isFinite(premiere.descente)) stats.dMoins = premiere.descente;
+        stats.aDPlus = stats.aAlti || Number.isFinite(premiere.denivele);
+        const fiche = {
+          id: idLiaison(fichier), nom: tousNoms[0], difficulte: 'liaison', estLiaison: true, couleurAuto: false, vae: null,
+          distance: premiere.distance, pts: lu.pts, wpts: lu.wpts, stats, urlGpx: fichier,
+          description: tousNoms.length > 1 ? 'Également indiquée sous : ' + tousNoms.slice(1).join(' · ') + '.' : '',
+        };
+        liaisons.push(fiche);
         L.featureGroup([
           L.polyline(ll, { color: '#4a3b00', weight: 7, opacity: .55 }),
           L.polyline(ll, { color: '#f2c12e', weight: 4, dashArray: '8 7' }),
-        ]).bindTooltip([...noms].map(esc).join('<br>'), { sticky: true, className: 'tt' }).addTo(coucheLiaisons);
+        ]).bindTooltip(tousNoms.map(esc).join('<br>'), { sticky: true, className: 'tt' })
+          .on('click', () => { location.hash = fiche.id; })
+          .addTo(coucheLiaisons);
       } catch (err) { console.warn('Liaison', fichier, err); }
     }));
   }
+
+  document.querySelector('.retour')?.addEventListener('click', () => { garderVue = true; });
+
+  /* ---------- Mini-carte de la fiche en pleine page ---------- */
+  let pleinePage = false;
+  function basculerPleinePage(oui) {
+    if (oui === pleinePage) return;
+    pleinePage = oui;
+    $('minicarte-wrap').classList.toggle('plein', oui);
+    document.body.classList.toggle('sans-defilement', oui);
+    const b = $('bouton-plein');
+    b.setAttribute('aria-pressed', String(oui));
+    b.querySelector('span').textContent = oui ? 'Revenir à la fiche' : 'Carte en pleine page';
+    $('plein-titre').textContent = oui && courant ? `${courant.numero != null ? courant.numero + ' · ' : ''}${courant.nom}` : '';
+    if (mini) requestAnimationFrame(() => {
+      mini.invalidateSize();
+      if (miniCalque) mini.fitBounds(miniCalque.getBounds(), { padding: [30, 30] });
+    });
+    if (!oui) b.focus({ preventScroll: true });
+  }
+  $('bouton-plein').addEventListener('click', () => basculerPleinePage(!pleinePage));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && pleinePage) basculerPleinePage(false); });
+  window.addEventListener('hashchange', () => basculerPleinePage(false)); // en quittant la fiche
+  // déjà sur la carte : un nouveau clic sur « Carte des parcours » recadre quand même sur tous les départs
+  document.addEventListener('click', e => {
+    const lien = e.target.closest?.('a[href="#carte"]');
+    if (lien && !lien.classList.contains('retour') && location.hash === '#carte') { e.preventDefault(); afficherCarte(); }
+  });
 
   /* ---------- Fiche détail ---------- */
   let mini = null, miniCalque = null, curseur = null, courant = null;
@@ -448,7 +540,7 @@
     montrerVue('detail');
     document.title = `${p.nom} — ${site.nom || 'Espace VTT'}`;
     $('d-pastille').style.background = d.couleur;
-    $('d-pastille').textContent = p.numero ?? '';
+    $('d-pastille').textContent = p.estLiaison ? 'L' : (p.numero ?? '');
     $('d-nom').textContent = p.nom;
     const libelle = p.couleurAuto ? `${d.label} (estimée d'après le dénivelé, à confirmer)` : d.label;
     const type = p.type && !/^randonn/i.test(p.type) ? p.type : '';
@@ -503,15 +595,19 @@
     window.scrollTo(0, 0);
   }
 
+  let garderVue = false; // vrai seulement pour le lien « ← Tous les parcours » d'une fiche
   let carteCadree = false;
   function afficherCarte() {
     courant = null;
     montrerVue('carte');
     window.scrollTo(0, 0);
     document.title = `Carte des parcours — ${site.nom || 'Espace VTT'}`;
+    $('chargement-carte').hidden = chargementFini;
     requestAnimationFrame(() => {
       carte.invalidateSize();
-      if (!carteCadree) { cadrerTout(); carteCadree = true; } // la carte était cachée au chargement
+      // menu « Carte des parcours », bouton « Voir la carte », première ouverture : vue sur tous les départs
+      if (!garderVue || !carteCadree) cadrerTout();
+      carteCadree = true; garderVue = false;
     });
   }
 
@@ -532,7 +628,7 @@
     document.body.dataset.vue = nom;
     const hash = location.hash.slice(1) || 'accueil';
     for (const a of document.querySelectorAll('.menu a')) {
-      const actif = a.dataset.vue === hash || (nom === 'carte' && a.dataset.vue === 'carte') ||
+      const actif = a.dataset.vue === hash || (nom === 'carte' && a.dataset.vue === 'carte') || (nom === 'ecole' && a.dataset.vue === 'ecole') || (nom === 'manifestations' && a.dataset.vue === 'manifestations') ||
         (nom === 'accueil' && a.dataset.vue === 'accueil' && !['infos', 'contact'].includes(hash));
       if (actif) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     }
@@ -645,7 +741,10 @@
   function router() {
     const id = decodeURIComponent(location.hash.slice(1));
     if (id === 'carte') return afficherCarte();
-    const p = parcours.find(x => x.id === id);
+    // anciennes adresses : ces rubriques ont maintenant leurs propres pages
+    if (id === 'ecole' || id.startsWith('ecole-')) return location.replace('ecole.html' + (id.length > 6 ? '#' + id.slice(6) : ''));
+    if (id === 'manifestations' || id.startsWith('manifestations-')) return location.replace('manifestations.html' + (id.length > 15 ? '#' + id.slice(15) : ''));
+    const p = parcours.find(x => x.id === id) || liaisons.find(x => x.id === id);
     if (p) return afficherDetail(p);
     afficherAccueil(id && id !== 'accueil' ? id : null);
   }
@@ -694,21 +793,21 @@
         return `<tr><td class="ic"><span class="rond" style="--c:${d.couleur}" title="${esc(d.label)}">${esc(p.numero)}</span>${vae}</td>
           <td class="nom">${nom}${rq}</td><td class="km">${km(dist)}</td><td class="dp">${m(dplus)}${dmoins}</td></tr>`;
       }).join('');
-      const liaisons = (st.liaisons || []).map(l => `<tr class="liaison"><td class="ic"><span class="barre${l.versAutreEspace ? ' autre' : ''}"></span></td>
-          <td class="nom">${esc(l.nom)}</td><td class="km">${km(l.distance)}</td><td class="dp">${l.denivele != null ? m(l.denivele) : ''}${l.descente != null ? ` <span class="dmoins">−${fmtInt(l.descente)} m</span>` : ''}</td></tr>`).join('');
+      const lignesLiaisons = (st.liaisons || []).map(l => `<tr class="liaison"><td class="ic"><span class="barre${l.versAutreEspace ? ' autre' : ''}"></span></td>
+          <td class="nom">${l.gpx && liaisons.some(f => f.urlGpx === l.gpx) ? `<a href="#${idLiaison(l.gpx)}">${esc(l.nom)}</a>` : esc(l.nom)}</td><td class="km">${km(l.distance)}</td><td class="dp">${l.denivele != null ? m(l.denivele) : ''}${l.descente != null ? ` <span class="dmoins">−${fmtInt(l.descente)} m</span>` : ''}</td></tr>`).join('');
       const note = st.note ? `<tr><td colspan="4" class="note">${insecable(esc(st.note))}</td></tr>` : '';
       const tete = st.enduro ? `${esc(st.nom)} <span>Départ ${esc(st.depart)}</span>`
         : `${esc(st.nom)}${st.dept ? ` (${esc(st.dept)})` : ''}${st.depart ? ` <span>Départ ${esc(st.depart)}</span>` : ''}`;
       return `<section class="depart${st.enduro ? ' enduro' : ''}" id="depart-${i}">
         <h3>${tete}</h3>
         <table><thead class="sr"><tr><th>N° / difficulté</th><th>Circuit</th><th>Distance</th><th>Dénivelé</th></tr></thead>
-        <tbody>${lignes}${liaisons}${note}</tbody></table></section>`;
+        <tbody>${lignes}${lignesLiaisons}${note}</tbody></table></section>`;
     }).join('');
   }
 
   function rendreAccueil(acc) {
     const b = acc.bandeau || {};
-    $('hero-titre').textContent = b.titre || site.nom || 'Espace VTT';
+    $('hero-titre').textContent = insecableTiret(b.titre || site.nom || 'Espace VTT');
     $('hero-accroche').textContent = b.accroche || site.sousTitre || '';
     const reels = parcours.filter(p => p.difficulte !== 'import');
     const tous = reels.concat(aVenir);
@@ -807,6 +906,8 @@
         ? "Le site doit être servi par un serveur web (même local) : ouvrir index.html directement depuis le disque ne permet pas de lire parcours.json. Voir LISEZMOI.md."
         : 'Impossible de charger parcours.json.');
       installerFonds(carte);
+      chargementFini = true;
+      $('chargement-carte').hidden = true;
       carte.setView([45.97, 3.73], 12);
       return;
     }
@@ -815,7 +916,7 @@
     activerScan25(site.cleIgnScan25);
     installerFonds(carte);
     if (Array.isArray(site.seuilsDenivele) && site.seuilsDenivele.length === 3) seuils = site.seuilsDenivele.map(Number);
-    $('site-nom').textContent = site.nom || 'Espace VTT';
+    $('site-nom').textContent = insecableTiret(site.nom || 'Espace VTT');
     $('site-sous-titre').textContent = site.sousTitre || '';
     document.title = site.nom || document.title;
 
@@ -850,6 +951,8 @@
         // sinon celle calculée depuis le GPX. Le profil reste dessiné à partir du GPX.
         stats.dPlusGpx = stats.dPlus;
         if (Number.isFinite(p.denivele)) stats.dPlus = p.denivele;
+        // une boucle revient à son point de départ : autant de descente que de montée
+        if (Number.isFinite(p.denivele) && stats.boucle) stats.dMoins = p.denivele;
         stats.aDPlus = stats.aAlti || Number.isFinite(p.denivele);
         return { ...p, ...niveaux(p, stats.dPlus), pts: lu.pts, wpts: lu.wpts, stats, urlGpx: p.gpx };
       } catch (err) { montrerErreur(`Parcours « ${p.nom} » (${p.gpx}) : ${err.message}`); return null; }
@@ -860,14 +963,16 @@
       .sort((a, b) => (ORDRE[a.difficulte] || 9) - (ORDRE[b.difficulte] || 9) || (a.numero || 0) - (b.numero || 0));
     stations = Array.isArray(conf.stations) ? conf.stations : [];
     parcours.forEach(dessinerSurCarte);
-    chargerLiaisons(chargerGpx);
+    await chargerLiaisons(chargerGpx);
     totaux(); rendreFiltres(); rendreListe();
-    $('pied-nom').textContent = site.nom || '';
+    $('pied-nom').textContent = insecableTiret(site.nom || '');
 
     let acc = {};
     try { const r = await fetch('accueil.json', { cache: 'no-cache' }); if (r.ok) acc = await r.json(); }
     catch (err) { montrerErreur('accueil.json illisible : ' + err.message); }
     rendreAccueil(acc);
+    chargementFini = true;
+    $('chargement-carte').hidden = true;
     router();
   }
   demarrer();
