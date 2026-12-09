@@ -1,6 +1,6 @@
 {
   "bandeau": {
-    "titre": "Espace VTT-FFC du Massif des Bois Noirs",
+    "titre": "Espace VTT des Bois Noirs",
     "accroche": "Sentiers forestiers, crêtes et panoramas entre Allier, Loire et Puy-de-Dôme."
   },
   "presentation": {
@@ -26,7 +26,7 @@
     },
     {
       "titre": "Couleurs des parcours",
-      "texte": "La couleur de chaque parcours dépend de son dénivelé positif : vert, bleu, rouge, noir, du plus facile au plus exigeant."
+      "texte": "La couleur indique la difficulté du parcours : vert très facile, bleu facile, rouge difficile, noir très difficile."
     },
     {
       "titre": "Avant de partir",

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<gpx version="1.1" creator="CartoExploreur 3D 1.15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.topografix.com/GPX/1/1" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+    <metadata>
+        <time>2020-04-30T15:11:15Z</time>
+        <bounds maxlat="45.869128827" maxlon="3.844942540" minlat="45.862162307" minlon="3.837508782" />
+    </metadata>
+    <trk>
+        <name>Rte004</name>
+        <trkseg>
+            <trkpt lat="45.862162307" lon="3.837667495">
+                <ele>712.569214</ele>
+            </trkpt>
+            <trkpt lat="45.862972731" lon="3.837625243">
+                <ele>724.053406</ele>
+            </trkpt>
+            <trkpt lat="45.863424207" lon="3.837508782">
+                <ele>728.761230</ele>
+            </trkpt>
+            <trkpt lat="45.864360971" lon="3.838113981">
+                <ele>740.079712</ele>
+            </trkpt>
+            <trkpt lat="45.865197466" lon="3.839489274">
+                <ele>740.219055</ele>
+            </trkpt>
+            <trkpt lat="45.866212987" lon="3.840933915">
+                <ele>740.273010</ele>
+            </trkpt>
+            <trkpt lat="45.866789066" lon="3.841593724">
+                <ele>747.530884</ele>
+            </trkpt>
+            <trkpt lat="45.867459398" lon="3.841934112">
+                <ele>752.267639</ele>
+            </trkpt>
+            <trkpt lat="45.867993079" lon="3.842399571">
+                <ele>754.630920</ele>
+            </trkpt>
+            <trkpt lat="45.868474026" lon="3.843443239">
+                <ele>764.049194</ele>
+            </trkpt>
+            <trkpt lat="45.869128827" lon="3.844942540">
+                <ele>768.241821</ele>
+            </trkpt>
+        </trkseg>
+    </trk>
+</gpx>

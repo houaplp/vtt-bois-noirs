@@ -1,59 +1,1670 @@
 {
   "site": {
-    "nom": "Espace VTT-FFC du Massif des Bois Noirs",
-    "sousTitre": "Parcours VTT du massif des Bois Noirs — Allier, Loire, Puy-de-Dôme",
+    "nom": "Espace VTT des Bois Noirs",
+    "sousTitre": "Espace VTT/FFC — Allier, Loire, Puy-de-Dôme",
     "centre": [
       45.85,
       3.72
     ],
     "zoom": 11,
-    "seuilsDenivele": [
-      400,
-      800,
-      1300
-    ]
+    "cleIgnScan25": "",
+    "zooms": {
+      "pastilles": 11,
+      "traces": 13,
+      "fleches": 14
+    }
   },
   "parcours": [
     {
-      "id": "bno-30km",
-      "nom": "BNO 30 km",
-      "gpx": "gpx/bno-30km.gpx",
-      "depart": "",
-      "balisage": "",
-      "description": "Description à compléter."
+      "id": "1-le-col-de-st-thomas",
+      "numero": 1,
+      "nom": "Le Col de St Thomas",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/1_Chausseterre.gpx",
+      "depart": "Chausseterre",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 19.5,
+      "denivele": 640,
+      "remarque": "",
+      "description": ""
     },
     {
-      "id": "c-est-pas-fun",
-      "nom": "C'est pas fun",
-      "gpx": "gpx/c-est-pas-fun.gpx",
-      "depart": "",
-      "balisage": "",
-      "description": "Passe par le col de la Charme, le puy de Montoncel et la forêt des Bois Noirs. Description à compléter."
+      "id": "2-le-grand-bois",
+      "numero": 2,
+      "nom": "Le Grand Bois",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "vert",
+      "gpx": "gpx/2_St_Marcel_d_Urfe.gpx",
+      "depart": "St Marcel d'Urfé",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 5.9,
+      "denivele": 239,
+      "remarque": "",
+      "description": ""
     },
     {
-      "id": "arconsat-24",
+      "id": "3-le-circuit-du-machabre",
+      "numero": 3,
+      "nom": "Le circuit du Machabré",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/3_Champoly_Cervieres.gpx",
+      "depart": "Cervières / Champoly",
+      "secteur": "Loire Roannais Agglomération / Loire Forez",
+      "distance": 26.0,
+      "denivele": 660,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "4-epinat",
+      "numero": 4,
+      "nom": "Epinat",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/4_La_Tuiliere.gpx",
+      "depart": "La Tuilière",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 13.4,
+      "denivele": 363,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "5-rocher-dardant",
+      "numero": 5,
+      "nom": "Rocher Dardant",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/5_La_Tuiliere.gpx",
+      "depart": "La Tuilière",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 19.2,
+      "denivele": 528,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "6-le-puy-du-montoncel",
+      "numero": 6,
+      "nom": "Le Puy du Montoncel",
+      "type": "Randonnée",
+      "couleur": "noir",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/6_St_Priest_La_Prugne.gpx",
+      "depart": "St Priest la Prugne",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 25.9,
+      "denivele": 762,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "7-les-brosses",
+      "numero": 7,
+      "nom": "Les Brosses",
+      "type": "Randonnée",
+      "couleur": "vert",
+      "couleurVAE": "vert",
+      "gpx": "gpx/7_La_Tuiliere.gpx",
+      "depart": "La Tuilière",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 6.0,
+      "denivele": 159,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "8-la-goutte-du-bois",
+      "numero": 8,
+      "nom": "La Goutte du Bois",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/8_Chausseterre.gpx",
+      "depart": "Chausseterre",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 12.2,
+      "denivele": 390,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "9-la-pierre-de-fees",
+      "numero": 9,
+      "nom": "La Pierre de Fées",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/9_St_Priest_La_Prugne.gpx",
+      "depart": "St Priest la Prugne",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 21.0,
+      "denivele": 600,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "10-les-martinelles",
+      "numero": 10,
+      "nom": "Les Martinelles",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/10_St_Romain_d_Urfe.gpx",
+      "depart": "St Romain d'Urfé",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 15.8,
+      "denivele": 536,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "11-la-plagnette",
+      "numero": 11,
+      "nom": "La Plagnette",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/11_Les_Salles.gpx",
+      "depart": "Les Salles",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 17.4,
+      "denivele": 403,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "12-les-fruits-rouges",
+      "numero": 12,
+      "nom": "Les Fruits Rouges",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "vert",
+      "gpx": "gpx/12_Noiretable.gpx",
+      "depart": "Noirétable",
+      "secteur": "Loire Forez",
+      "distance": 16.5,
+      "denivele": 474,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "13-la-pierre-branlante",
+      "numero": 13,
+      "nom": "La Pierre branlante",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/13_Noiretable_Cervieres.gpx",
+      "depart": "Cervières / Noirétable",
+      "secteur": "Loire Forez",
+      "distance": 13.5,
+      "denivele": 360,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "14-le-debutant",
+      "numero": 14,
+      "nom": "Le Débutant",
+      "type": "Randonnée",
+      "couleur": "vert",
+      "couleurVAE": "vert",
+      "gpx": "gpx/14_Noiretable.gpx",
+      "depart": "Noirétable",
+      "secteur": "Loire Forez",
+      "distance": 5.3,
+      "denivele": 68,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "15-camp-d-ars",
+      "numero": 15,
+      "nom": "Camp d'Ars",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/15_St_Just_en_Chevalet.gpx",
+      "depart": "St Just en Chevalet",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 30.51,
+      "denivele": 861,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "16-le-grand-bois",
+      "numero": 16,
+      "nom": "Le Grand Bois",
+      "type": "Randonnée",
+      "couleur": "noir",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/16_Viscomtat.gpx",
+      "depart": "Viscomtat",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 26.3,
+      "denivele": 904,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "17-le-goutay",
+      "numero": 17,
+      "nom": "Le Goutay",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/17_Jure.gpx",
+      "depart": "Juré",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 16.5,
+      "denivele": 540,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "18-les-jonquilles",
+      "numero": 18,
+      "nom": "Les Jonquilles",
+      "type": "Randonnée",
+      "couleur": "vert",
+      "couleurVAE": "vert",
+      "gpx": "gpx/18_Chausseterre.gpx",
+      "depart": "Chausseterre",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 7.7,
+      "denivele": 140,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "19-peussat",
+      "numero": 19,
+      "nom": "Peussat",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/19_Viscomtat.gpx",
+      "depart": "Viscomtat",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 9.7,
+      "denivele": 281,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "20-les-cornes-d-urfe-chateau",
+      "numero": 20,
+      "nom": "Les Cornes d'Urfé Château",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/20_St_Marcel_d_Urfe.gpx",
+      "depart": "St Marcel d'Urfé",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 23.0,
+      "denivele": 785,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "21-le-roc-du-guet",
+      "numero": 21,
+      "nom": "Le Roc du Guet",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/21_Chabreloche.gpx",
+      "depart": "Chabreloche",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 18.85,
+      "denivele": 630,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "22-initiatique",
+      "numero": 22,
+      "nom": "Initiatique",
+      "type": "Randonnée",
+      "couleur": "vert",
+      "couleurVAE": "vert",
+      "gpx": "gpx/22_Lavoine.gpx",
+      "depart": "Lavoine",
+      "secteur": "Allier Vichy Communauté",
+      "distance": 3.2,
+      "denivele": 85,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "23-le-bois-de-cotes",
+      "numero": 23,
+      "nom": "Le Bois de Côtes",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/23_Champoly.gpx",
+      "depart": "Champoly",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 15.0,
+      "denivele": 398,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "24-montlune",
       "numero": 24,
+      "nom": "Montlune",
+      "type": "Randonnée",
+      "couleur": "noir",
+      "couleurVAE": "noir",
+      "gpx": "gpx/24_Arconsat_St_Victor_Montvianeix.gpx",
+      "depart": "Arconsat / St Victor Montvianeix",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 47.3,
+      "denivele": 1540,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "25-le-barrage-de-la-muratte",
+      "numero": 25,
+      "nom": "Le Barrage de la Muratte",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/25_St_Victor_Montvianeix.gpx",
+      "depart": "St Victor Montvianeix",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 10.3,
+      "denivele": 324,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "26-le-col-des-supeyres",
+      "numero": 26,
+      "nom": "Le Col des Supeyres",
+      "type": "Randonnée",
+      "couleur": "noir",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/26_Chalmazel_Station_Col_du_Beal_Col_des_Supeyres.gpx",
+      "depart": "Chalmazel-Jeansagnière / Col des Supeyres / Col du Béal",
+      "secteur": "Loire Forez / Puy de Dôme Ambert Livradois Forez",
+      "distance": 48.3,
+      "denivele": 1260,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "27-pierre-sur-haute",
+      "numero": 27,
+      "nom": "Pierre sur Haute",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/27_Chalmazel_Station_Col_des_Supeyres.gpx",
+      "depart": "Chalmazel-Jeansagnière / Col des Supeyres",
+      "secteur": "Loire Forez / Puy de Dôme Ambert Livradois Forez",
+      "distance": 31.0,
+      "denivele": 620,
+      "remarque": "Avant de partir, vérifier l'ouverture du télésiège (tél. station : 04 77 24 85 09)",
+      "description": ""
+    },
+    {
+      "id": "28-l-appel-de-la-foret",
+      "numero": 28,
+      "nom": "L'appel de la Forêt",
+      "type": "Randonnée",
+      "couleur": "noir",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/28_St_Victor_Montvianeix_Pitelet_La_Trappe.gpx",
+      "depart": "St Victor Montvianeix",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 39.0,
+      "denivele": 1280,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "29-fontbonne",
+      "numero": 29,
+      "nom": "Fontbonne",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/29_Vollore_Montagne.gpx",
+      "depart": "Vollore Montagne",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 23.0,
+      "denivele": 700,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "30-le-magot",
+      "numero": 30,
+      "nom": "Le Magot",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/30_St_Victor_Montvianeix_La_Trappe.gpx",
+      "depart": "St Victor Montvianeix",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 15.5,
+      "denivele": 630,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "31-pierre-folle",
+      "numero": 31,
+      "nom": "Pierre Folle",
+      "type": "Randonnée",
+      "couleur": "noir",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/31_St_Remy_sur_Durolle.gpx",
+      "depart": "St Rémy sur Durolle",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 33.6,
+      "denivele": 1090,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "32-le-mont-saury",
+      "numero": 32,
+      "nom": "Le Mont Saury",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/32_St_Remy_sur_Durolle.gpx",
+      "depart": "St Rémy sur Durolle",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 21.7,
+      "denivele": 770,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "33-le-calvaire",
+      "numero": 33,
+      "nom": "Le Calvaire",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/33_St_Remy_sur_Durolle.gpx",
+      "depart": "St Rémy sur Durolle",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 16.3,
+      "denivele": 475,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "34-la-ronde-de-bois",
+      "numero": 34,
+      "nom": "La Ronde de Bois",
+      "type": "Randonnée",
+      "couleur": "noir",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/34_Lavoine.gpx",
+      "depart": "Lavoine",
+      "secteur": "Allier Vichy Communauté",
+      "distance": 33.5,
+      "denivele": 1220,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "35-la-decouverte",
+      "numero": 35,
+      "nom": "La Découverte",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/35_Lavoine.gpx",
+      "depart": "Lavoine",
+      "secteur": "Allier Vichy Communauté",
+      "distance": 21.0,
+      "denivele": 710,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "36-le-tour-des-villages",
+      "numero": 36,
+      "nom": "Le Tour des Villages",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/36_Lavoine.gpx",
+      "depart": "Lavoine",
+      "secteur": "Allier Vichy Communauté",
+      "distance": 11.0,
+      "denivele": 346,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "37-le-cheix-blanc",
+      "numero": 37,
+      "nom": "Le Cheix Blanc",
+      "type": "Randonnée",
+      "couleur": "noir",
+      "couleurVAE": "noir",
+      "gpx": "gpx/37_Viscomtat.gpx",
+      "depart": "Viscomtat",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 44.0,
+      "denivele": 1450,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "38-la-pierre-pamole",
+      "numero": 38,
+      "nom": "La Pierre Pamole",
+      "type": "Randonnée",
+      "couleur": "noir",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/38_Vollore_Montagne.gpx",
+      "depart": "Vollore Montagne",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 35.0,
+      "denivele": 1030,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "39-le-lit-de-la-vierge",
+      "numero": 39,
+      "nom": "Le Lit de la Vierge",
+      "type": "Randonnée",
+      "couleur": "noir",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/39_Vollore_Montagne.gpx",
+      "depart": "Vollore Montagne",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 25.0,
+      "denivele": 700,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "40-la-familiale",
+      "numero": 40,
+      "nom": "La Familiale",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/40_Vollore_Montagne.gpx",
+      "depart": "Vollore Montagne",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 16.5,
+      "denivele": 400,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "41-la-maison-du-tresor",
+      "numero": 41,
+      "nom": "La maison du trésor",
+      "type": "Randonnée",
+      "couleur": "noir",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/41_Noiretable_Cervieres.gpx",
+      "depart": "Cervières / Noirétable",
+      "secteur": "Loire Forez",
+      "distance": 32.3,
+      "denivele": 1022,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "42-la-foret-grandeur-nature",
+      "numero": 42,
+      "nom": "La forêt grandeur nature",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/42_Cervieres_Les_Salles.gpx",
+      "depart": "Cervières / Les Salles",
+      "secteur": "Loire Forez / Loire Roannais Agglomération",
+      "distance": 23.7,
+      "denivele": 750,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "43-la-croix-des-olmes",
+      "numero": 43,
+      "nom": "La Croix des Olmes",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/43_Celles_sur_Durolle.gpx",
+      "depart": "Celles sur Durolle",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 21.5,
+      "denivele": 550,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "44-le-pradal",
+      "numero": 44,
+      "nom": "Le Pradal",
+      "type": "Randonnée",
+      "couleur": "vert",
+      "couleurVAE": "vert",
+      "gpx": "gpx/44_Celles_sur_Durolle.gpx",
+      "depart": "Celles sur Durolle",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 9.3,
+      "denivele": 240,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "45-les-berges-de-la-dore",
+      "numero": 45,
+      "nom": "Les berges de la DORE",
+      "type": "Randonnée",
+      "couleur": "vert",
+      "couleurVAE": "vert",
+      "gpx": "gpx/45_Thiers.gpx",
+      "depart": "Thiers",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 11.2,
+      "denivele": 190,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "46-miallet",
+      "numero": 46,
+      "nom": "Miallet",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/46_Thiers.gpx",
+      "depart": "Thiers",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 24.6,
+      "denivele": 480,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "47-pas-du-loup",
+      "numero": 47,
+      "nom": "Pas du loup",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/47_Thiers.gpx",
+      "depart": "Thiers",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 35.8,
+      "denivele": 830,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "48-montvianeix",
+      "numero": 48,
+      "nom": "Montvianeix",
+      "type": "Randonnée",
+      "couleur": "noir",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/48_Thiers_St_Remy_sur_Durolle.gpx",
+      "depart": "St Rémy sur Durolle / Thiers",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 45.9,
+      "denivele": 1190,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "49-cite-thiernoise",
+      "numero": 49,
+      "nom": "Cité Thiernoise",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "vert",
+      "gpx": "gpx/49_Thiers.gpx",
+      "depart": "Thiers",
+      "secteur": "Puy de Dôme CCMT",
+      "distance": 30.1,
+      "denivele": 608,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "50-le-gue-de-la-chaux",
+      "numero": 50,
+      "nom": "Le Gué de la Chaux",
+      "type": "Randonnée",
+      "couleur": "vert",
+      "couleurVAE": "vert",
+      "gpx": "gpx/50_La_Loge_des_Gardes.gpx",
+      "depart": "La Loge des Gardes",
+      "secteur": "Allier Vichy Communauté",
+      "distance": 10.9,
+      "denivele": 235,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "51-la-grande-borne",
+      "numero": 51,
+      "nom": "La Grande Borne",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/51_La_Loge_des_Gardes_La_Verrerie.gpx",
+      "depart": "La Loge des Gardes / Saint-Nicolas-des-Biefs",
+      "secteur": "Allier Vichy Communauté",
+      "distance": 23.5,
+      "denivele": 520,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "52-le-col-de-la-riviere-noire",
+      "numero": 52,
+      "nom": "Le Col de la Rivière Noire",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/52_La_Loge_des_Gardes_La_Verrerie.gpx",
+      "depart": "La Loge des Gardes / Saint-Nicolas-des-Biefs",
+      "secteur": "Allier Vichy Communauté",
+      "distance": 35.1,
+      "denivele": 980,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "53-le-grand-tour",
+      "numero": 53,
+      "nom": "Le Grand Tour",
+      "type": "Randonnée",
+      "couleur": "noir",
+      "couleurVAE": "noir",
+      "gpx": "gpx/53_Lavoine_La_Verrerie_La_Loge_des_Gardes.gpx",
+      "depart": "La Loge des Gardes / Lavoine / Saint-Nicolas-des-Biefs / St Priest la Prugne",
+      "secteur": "Allier Vichy Communauté",
+      "distance": 56.3,
+      "denivele": 1840,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "54-le-plateau-de-la-verrerie",
+      "numero": 54,
+      "nom": "Le Plateau de la Verrerie",
+      "type": "Randonnée",
+      "couleur": "vert",
+      "couleurVAE": "vert",
+      "gpx": "gpx/54_La_Verrerie.gpx",
+      "depart": "Saint-Nicolas-des-Biefs",
+      "secteur": "Allier Vichy Communauté",
+      "distance": 9.0,
+      "denivele": 192,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "55-le-puy-snidre",
+      "numero": 55,
+      "nom": "Le Puy Snidre",
+      "type": "Randonnée",
+      "couleur": "noir",
+      "couleurVAE": "noir",
+      "gpx": "gpx/55_Lavoine_St_Remy_sur_Durolle_St_Victor_Montvianeix_La_Trappe.gpx",
+      "depart": "Lavoine / St Rémy sur Durolle / St Victor Montvianeix",
+      "secteur": "Puy de Dôme CCMT / Allier Vichy Communauté",
+      "distance": 42.9,
+      "denivele": 1530,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "56-le-telesiege",
+      "numero": 56,
+      "nom": "Le Télésiège",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/56_Chalmazel_Station_Telesiege_Col_du_Beal.gpx",
+      "depart": "Chalmazel-Jeansagnière / Col du Béal",
+      "secteur": "Loire Forez / Puy de Dôme Ambert Livradois Forez",
+      "distance": 8.9,
+      "denivele": 113,
+      "remarque": "Avant de partir, vérifier l'ouverture du télésiège (tél. station : 04 77 24 85 09)",
+      "description": ""
+    },
+    {
+      "id": "57-le-circuit-pour-la-famille",
+      "numero": 57,
+      "nom": "Le circuit pour la famille",
+      "type": "Randonnée",
+      "couleur": "vert",
+      "couleurVAE": "vert",
+      "gpx": "gpx/57_Chalmazel_Station.gpx",
+      "depart": "Chalmazel-Jeansagnière",
+      "secteur": "Loire Forez",
+      "distance": 15.2,
+      "denivele": 310,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "58-les-fougeres",
+      "numero": 58,
+      "nom": "Les Fougères",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/58_Chalmazel_Station.gpx",
+      "depart": "Chalmazel-Jeansagnière",
+      "secteur": "Loire Forez",
+      "distance": 16.8,
+      "denivele": 550,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "59-les-jasseries",
+      "numero": 59,
+      "nom": "Les Jasseries",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/59_Chalmazel_Station_Telesiege.gpx",
+      "depart": "Chalmazel-Jeansagnière",
+      "secteur": "Loire Forez",
+      "distance": 25.0,
+      "denivele": 480,
+      "remarque": "Avant de partir, vérifier l'ouverture du télésiège (tél. station : 04 77 24 85 09)",
+      "description": ""
+    },
+    {
+      "id": "60-les-trois-sites",
+      "numero": 60,
+      "nom": "Les Trois Sites",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/60_Chalmazel_Station_Col_de_la_Loge_Col_du_Beal.gpx",
+      "depart": "Chalmazel-Jeansagnière / Col de la Loge / Col du Béal",
+      "secteur": "Loire Forez / Puy de Dôme Ambert Livradois Forez",
+      "distance": 27.0,
+      "denivele": 810,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "61-le-novice",
+      "numero": 61,
+      "nom": "Le Novice",
+      "type": "Randonnée",
+      "couleur": "vert",
+      "couleurVAE": "vert",
+      "gpx": "gpx/61_Col_de_la_Loge.gpx",
+      "depart": "Col de la Loge",
+      "secteur": "Loire Forez",
+      "distance": 3.0,
+      "denivele": 66,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "62-les-deux-boules",
+      "numero": 62,
+      "nom": "Les Deux Boules",
+      "type": "Randonnée",
+      "couleur": "vert",
+      "couleurVAE": "vert",
+      "gpx": "gpx/62_Col_de_la_Loge.gpx",
+      "depart": "Col de la Loge",
+      "secteur": "Loire Forez",
+      "distance": 8.51,
+      "denivele": 171,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "63-les-deux-cols",
+      "numero": 63,
+      "nom": "Les deux Cols",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "vert",
+      "gpx": "gpx/63_Col_de_la_Loge_Col_du_Beal.gpx",
+      "depart": "Col de la Loge / Col du Béal",
+      "secteur": "Loire Forez / Puy de Dôme Ambert Livradois Forez",
+      "distance": 15.0,
+      "denivele": 310,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "64-le-haut-forez",
+      "numero": 64,
+      "nom": "Le Haut Forez",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/64_Noiretable_Col_de_la_Loge.gpx",
+      "depart": "Col de la Loge / Noirétable",
+      "secteur": "Loire Forez",
+      "distance": 32.0,
+      "denivele": 970,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "65-la-montagnette",
+      "numero": 65,
+      "nom": "La Montagnette",
+      "type": "Randonnée",
+      "couleur": "vert",
+      "couleurVAE": "vert",
+      "gpx": "gpx/65_Col_du_Beal.gpx",
+      "depart": "Col du Béal",
+      "secteur": "Loire Forez / Puy de Dôme Ambert Livradois Forez",
+      "distance": 10.0,
+      "denivele": 200,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "66-le-bourg-de-chalmazel",
+      "numero": 66,
+      "nom": "Le Bourg de Chalmazel",
+      "type": "Randonnée",
+      "couleur": "rouge",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/66_Chalmazel_Station_Chalmazel_Bourg.gpx",
+      "depart": "Chalmazel-Jeansagnière",
+      "secteur": "Loire Forez",
+      "distance": 17.6,
+      "denivele": 640,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "67-la-cabanne-du-maquis",
+      "numero": 67,
+      "nom": "La Cabanne du Maquis",
+      "type": "Randonnée",
+      "couleur": "noir",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/67_Chausseterre.gpx",
+      "depart": "Chausseterre",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 24.0,
+      "denivele": 800,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "68-les-trois-croix",
+      "numero": 68,
+      "nom": "Les Trois Croix",
+      "type": "Randonnée",
+      "couleur": "vert",
+      "couleurVAE": "vert",
+      "gpx": "gpx/68_Champoly.gpx",
+      "depart": "Champoly",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 5.4,
+      "denivele": 124,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "69-la-croix-de-l-orme",
+      "numero": 69,
+      "nom": "La Croix de l'Orme",
+      "type": "Randonnée",
+      "couleur": "vert",
+      "couleurVAE": "vert",
+      "gpx": "gpx/69_St_Romain_d_Urfe.gpx",
+      "depart": "St Romain d'Urfé",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 6.1,
+      "denivele": 162,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "70-la-croix-du-pommier",
+      "numero": 70,
+      "nom": "La Croix du Pommier",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/70_St_Romain_d_Urfe.gpx",
+      "depart": "St Romain d'Urfé",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 16.4,
+      "denivele": 460,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "71-les-planchettes",
+      "numero": 71,
+      "nom": "Les Planchettes",
+      "type": "Randonnée",
+      "couleur": "bleu",
+      "couleurVAE": "bleu",
+      "gpx": "gpx/71_Lavoine.gpx",
+      "depart": "Lavoine",
+      "secteur": "Allier Vichy Communauté",
+      "distance": 8.3,
+      "denivele": 290,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "75-la-sapiniere",
+      "numero": 75,
+      "nom": "La sapinière",
+      "type": "Enduro",
+      "couleur": "rouge",
+      "couleurVAE": "",
+      "gpx": "gpx/75_Chalmazel_Station.gpx",
+      "depart": "Station de Chalmazel / Col du Béal",
+      "secteur": "Loire Forez / Puy de Dôme Ambert Livradois Forez",
+      "distance": 3.91,
+      "denivele": 26,
+      "remarque": "Avant de partir, vérifier l'ouverture du télésiège (tél. station : 04 77 24 85 09)",
+      "description": "",
+      "descente": 368
+    },
+    {
+      "id": "76-les-jonquilles",
+      "numero": 76,
+      "nom": "Les Jonquilles",
+      "type": "Enduro",
+      "couleur": "rouge",
+      "couleurVAE": "",
+      "gpx": "gpx/76_Chalmazel_Station.gpx",
+      "depart": "Station de Chalmazel / Col du Béal",
+      "secteur": "Loire Forez / Puy de Dôme Ambert Livradois Forez",
+      "distance": 3.3,
+      "denivele": 17,
+      "remarque": "Avant de partir, vérifier l'ouverture du télésiège (tél. station : 04 77 24 85 09)",
+      "description": "",
+      "descente": 360
+    },
+    {
+      "id": "77-la-couzanaise",
+      "numero": 77,
+      "nom": "La Couzanaise",
+      "type": "Enduro",
+      "couleur": "bleu",
+      "couleurVAE": "",
+      "gpx": "gpx/77_Chalmazel_Station.gpx",
+      "depart": "Station de Chalmazel / Col du Béal",
+      "secteur": "Loire Forez / Puy de Dôme Ambert Livradois Forez",
+      "distance": 4.15,
+      "denivele": 24,
+      "remarque": "Avant de partir, vérifier l'ouverture du télésiège (tél. station : 04 77 24 85 09)",
+      "description": "",
+      "descente": 366
+    },
+    {
+      "id": "78-col-du-beal",
+      "numero": 78,
+      "nom": "Col du Béal",
+      "type": "Enduro",
+      "couleur": "bleu",
+      "couleurVAE": "",
+      "gpx": "gpx/78_Col_du_Beal.gpx",
+      "depart": "Station de Chalmazel / Col du Béal",
+      "secteur": "Loire Forez / Puy de Dôme Ambert Livradois Forez",
+      "distance": 12.1,
+      "denivele": 73,
+      "remarque": "Avant de partir, vérifier l'ouverture du télésiège (tél. station : 04 77 24 85 09)",
+      "description": "",
+      "descente": 610
+    },
+    {
+      "id": "79-col-de-la-loge",
+      "numero": 79,
+      "nom": "Col de la Loge",
+      "type": "Enduro",
+      "couleur": "vert",
+      "couleurVAE": "",
+      "gpx": "gpx/79_Col_de_la_Loge.gpx",
+      "depart": "Col de la Loge",
+      "secteur": "Loire Forez / Puy de Dôme Ambert Livradois Forez",
+      "distance": 9.8,
+      "denivele": 120,
+      "remarque": "",
+      "description": "",
+      "descente": 522
+    },
+    {
+      "id": "85-patrimoine",
+      "numero": 85,
+      "nom": "Patrimoine",
+      "type": "Randonnée",
+      "couleur": "noir",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/85_Champoly_Cervieres.gpx",
+      "depart": "Cervières / Champoly",
+      "secteur": "Loire Roannais Agglomération / Loire Forez",
+      "distance": 35.0,
+      "denivele": 1000,
+      "remarque": "",
+      "description": ""
+    },
+    {
+      "id": "86-le-plan-d-eau",
+      "numero": 86,
+      "nom": "Le plan d'eau",
+      "type": "Randonnée",
+      "couleur": "noir",
+      "couleurVAE": "rouge",
+      "gpx": "gpx/86_Chausseterre.gpx",
+      "depart": "Chausseterre",
+      "secteur": "Loire Roannais Agglomération",
+      "distance": 31.0,
+      "denivele": 990,
+      "remarque": "",
+      "description": ""
+    }
+  ],
+  "stations": [
+    {
       "nom": "Arconsat",
-      "gpx": "gpx/arconsat-24.gpx",
-      "depart": "",
-      "balisage": "",
-      "description": "Description à compléter."
+      "dept": "63",
+      "depart": "Place St-Joseph (bas du bourg)",
+      "circuits": [
+        24
+      ],
+      "liaisons": [
+        {
+          "nom": "Liaison Caveau de Montlune",
+          "distance": 0.4
+        },
+        {
+          "nom": "Liaison N°24 vers N°21",
+          "distance": 0.4,
+          "gpx": "gpx/Liaison_21_vers_24.gpx"
+        },
+        {
+          "nom": "Liaison N°24 vers N°1-8-42-67",
+          "distance": 0.7,
+          "gpx": "gpx/Liaison_24_vers_1_8_42_67.gpx"
+        },
+        {
+          "nom": "Liaison N°24 vers N°67",
+          "distance": 0.3,
+          "gpx": "gpx/Liaison_24_vers_1_8_42_67.gpx"
+        }
+      ]
     },
     {
-      "id": "baff-45km",
-      "nom": "BAFF 45 km",
-      "gpx": "gpx/baff-45km.gpx",
-      "depart": "",
-      "balisage": "",
-      "description": "Description à compléter."
+      "nom": "Celles sur Durolle",
+      "dept": "63",
+      "depart": "au terrain de foot",
+      "circuits": [
+        43,
+        44
+      ],
+      "liaisons": []
     },
     {
-      "id": "baff-65km",
-      "nom": "BAFF 65 km",
-      "gpx": "gpx/baff-65km.gpx",
+      "nom": "Cervières",
+      "dept": "42",
+      "depart": "Porte cochère nord",
+      "circuits": [
+        3,
+        13,
+        41,
+        42,
+        85
+      ],
+      "liaisons": []
+    },
+    {
+      "nom": "Chabreloche",
+      "dept": "63",
+      "depart": "Place du groupe scolaire",
+      "circuits": [
+        21
+      ],
+      "liaisons": [
+        {
+          "nom": "Liaison N°21 vers N°24",
+          "distance": 0.4,
+          "gpx": "gpx/Liaison_21_vers_24.gpx"
+        }
+      ]
+    },
+    {
+      "nom": "Chalmazel-Jeansagnière",
+      "dept": "42",
+      "depart": "terrain de sport",
+      "circuits": [
+        66
+      ],
+      "liaisons": []
+    },
+    {
+      "nom": "Chalmazel-Jeansagnière",
+      "dept": "42",
+      "depart": "Station de ski à côté du télésiège",
+      "circuits": [
+        26,
+        27,
+        56,
+        57,
+        58,
+        59,
+        60,
+        66
+      ],
+      "liaisons": []
+    },
+    {
+      "nom": "Champoly",
+      "dept": "42",
+      "depart": "Place de la fontaine",
+      "circuits": [
+        3,
+        23,
+        68,
+        85
+      ],
+      "liaisons": [
+        {
+          "nom": "Liaison N°3 vers N°20",
+          "distance": 1.0,
+          "gpx": "gpx/Liaison_3_vers_20.gpx"
+        }
+      ]
+    },
+    {
+      "nom": "Chausseterre",
+      "dept": "42",
+      "depart": "au Plan d'eau et au Bourg",
+      "circuits": [
+        1,
+        8,
+        18,
+        67,
+        86
+      ],
+      "liaisons": [
+        {
+          "nom": "Liaison N°1-67 vers N°24",
+          "distance": 0.7,
+          "gpx": "gpx/Liaison_24_vers_1_8_42_67.gpx"
+        }
+      ]
+    },
+    {
+      "nom": "Col de la Loge",
+      "dept": "42",
       "depart": "",
-      "balisage": "",
-      "description": "Description à compléter."
+      "circuits": [
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "liaisons": [
+        {
+          "nom": "Liaison Village de vacances",
+          "distance": 0.9,
+          "gpx": "gpx/Liaison_64_vers_Village_de_vacances.gpx"
+        }
+      ]
+    },
+    {
+      "nom": "Col des Supeyres",
+      "dept": "63",
+      "depart": "",
+      "circuits": [
+        26,
+        27
+      ],
+      "liaisons": [
+        {
+          "nom": "Liaison vers Espace VTT Ambert Crêtes du Forez",
+          "versAutreEspace": true
+        }
+      ]
+    },
+    {
+      "nom": "Col du Béal",
+      "dept": "63",
+      "depart": "",
+      "circuits": [
+        26,
+        56,
+        60,
+        63,
+        65
+      ],
+      "liaisons": []
+    },
+    {
+      "nom": "Juré",
+      "dept": "42",
+      "depart": "à côté de la Mairie",
+      "circuits": [
+        17
+      ],
+      "liaisons": []
+    },
+    {
+      "nom": "La Loge des Gardes",
+      "dept": "03",
+      "depart": "Parking côté pistes de ski",
+      "circuits": [
+        50,
+        51,
+        52,
+        53
+      ],
+      "liaisons": [
+        {
+          "nom": "Liaison N°50/51/52 vers N°15",
+          "distance": 4.6,
+          "gpx": "gpx/Liaison_15_vers_50_51_52.gpx"
+        }
+      ]
+    },
+    {
+      "nom": "La Tuilière",
+      "dept": "42",
+      "depart": "Le Bourg",
+      "circuits": [
+        4,
+        5,
+        7
+      ],
+      "liaisons": [
+        {
+          "nom": "Liaison N°15 vers N°5",
+          "distance": 0.6,
+          "gpx": "gpx/Liaison_15_vers_5.gpx"
+        }
+      ]
+    },
+    {
+      "nom": "Lavoine",
+      "dept": "03",
+      "depart": "au foyer de ski",
+      "circuits": [
+        22,
+        34,
+        35,
+        36,
+        53,
+        55,
+        71
+      ],
+      "liaisons": [
+        {
+          "nom": "Liaison vers Espace VTT Vichy Montagne Bourbonnaise",
+          "versAutreEspace": true
+        }
+      ]
+    },
+    {
+      "nom": "Les Salles",
+      "dept": "42",
+      "depart": "Aire de jeux, sortie d'autoroute",
+      "circuits": [
+        11,
+        42
+      ],
+      "liaisons": [
+        {
+          "nom": "Liaison N°42 vers N°24",
+          "distance": 0.7,
+          "gpx": "gpx/Liaison_24_vers_1_8_42_67.gpx"
+        }
+      ]
+    },
+    {
+      "nom": "Noirétable",
+      "dept": "42",
+      "depart": "Plan d'eau",
+      "circuits": [
+        12,
+        13,
+        14,
+        41,
+        64
+      ],
+      "liaisons": [
+        {
+          "nom": "Liaison Village de vacances",
+          "distance": 0.9,
+          "gpx": "gpx/Liaison_64_vers_Village_de_vacances.gpx"
+        }
+      ]
+    },
+    {
+      "nom": "Saint-Nicolas-des-Biefs",
+      "dept": "03",
+      "depart": "La Verrerie",
+      "circuits": [
+        51,
+        52,
+        53,
+        54
+      ],
+      "liaisons": [
+        {
+          "nom": "Liaison vers Espace VTT Vichy Montagne Bourbonnaise",
+          "versAutreEspace": true
+        }
+      ]
+    },
+    {
+      "nom": "St Just en Chevalet",
+      "dept": "42",
+      "depart": "Stade, tennis, camping",
+      "circuits": [
+        15
+      ],
+      "liaisons": [
+        {
+          "nom": "Liaison N°15 vers N°50/51/52",
+          "distance": 4.6,
+          "gpx": "gpx/Liaison_15_vers_50_51_52.gpx"
+        },
+        {
+          "nom": "Liaison N°15 vers N°5",
+          "distance": 0.6,
+          "gpx": "gpx/Liaison_15_vers_5.gpx"
+        }
+      ]
+    },
+    {
+      "nom": "St Marcel d'Urfé",
+      "dept": "42",
+      "depart": "Place de l'église",
+      "circuits": [
+        2,
+        20
+      ],
+      "liaisons": [
+        {
+          "nom": "Liaison N°20 vers N°3",
+          "distance": 0.9,
+          "gpx": "gpx/Liaison_3_vers_20.gpx"
+        }
+      ]
+    },
+    {
+      "nom": "St Priest la Prugne",
+      "dept": "42",
+      "depart": "terrain de foot",
+      "circuits": [
+        6,
+        9,
+        53
+      ],
+      "liaisons": []
+    },
+    {
+      "nom": "St Rémy sur Durolle",
+      "dept": "63",
+      "depart": "au Plan d'eau sur parking tennis",
+      "circuits": [
+        31,
+        32,
+        33,
+        48,
+        55
+      ],
+      "liaisons": []
+    },
+    {
+      "nom": "St Romain d'Urfé",
+      "dept": "42",
+      "depart": "Salle des Fêtes",
+      "circuits": [
+        10,
+        69,
+        70
+      ],
+      "liaisons": []
+    },
+    {
+      "nom": "St Victor Montvianeix",
+      "dept": "63",
+      "depart": "à La Trappe",
+      "circuits": [
+        28,
+        30,
+        55
+      ],
+      "liaisons": []
+    },
+    {
+      "nom": "St Victor Montvianeix",
+      "dept": "63",
+      "depart": "à Pitelet",
+      "circuits": [
+        24,
+        25,
+        28
+      ],
+      "liaisons": []
+    },
+    {
+      "nom": "Thiers",
+      "dept": "63",
+      "depart": "base de Loisir Iloa",
+      "circuits": [
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "liaisons": []
+    },
+    {
+      "nom": "Viscomtat",
+      "dept": "63",
+      "depart": "Terrain de sport",
+      "circuits": [
+        16,
+        19,
+        37
+      ],
+      "liaisons": []
+    },
+    {
+      "nom": "Vollore Montagne",
+      "dept": "63",
+      "depart": "Le Bourg",
+      "circuits": [
+        38,
+        39,
+        40,
+        29
+      ],
+      "liaisons": []
+    },
+    {
+      "nom": "Circuits Enduro VTT",
+      "dept": "",
+      "depart": "Station de Chalmazel",
+      "circuits": [
+        75,
+        76,
+        77,
+        78
+      ],
+      "enduro": true,
+      "note": "Pour ces 4 circuits : avant de partir, vérifier l'ouverture du télésiège (tél. station : 04 77 24 85 09)",
+      "liaisons": [
+        {
+          "nom": "Liaison Col du Béal / Télésiège",
+          "distance": 4.1,
+          "denivele": 144,
+          "descente": 64,
+          "gpx": "gpx/Liaison_Col_du_Beal_vers_Telesiege.gpx"
+        },
+        {
+          "nom": "Liaison Les Andrèves / Station",
+          "distance": 5.9,
+          "denivele": 177,
+          "descente": 57,
+          "gpx": "gpx/Liaison_Andreves_vers_Station_Chalmazel.gpx"
+        }
+      ]
+    },
+    {
+      "nom": "Circuits Enduro VTT",
+      "dept": "",
+      "depart": "Col du Béal",
+      "circuits": [
+        75,
+        76,
+        77,
+        78
+      ],
+      "enduro": true,
+      "note": "Pour ces 4 circuits : avant de partir, vérifier l'ouverture du télésiège (tél. station : 04 77 24 85 09)",
+      "liaisons": []
+    },
+    {
+      "nom": "Circuits Enduro VTT",
+      "dept": "",
+      "depart": "Col de la Loge",
+      "circuits": [
+        79
+      ],
+      "enduro": true,
+      "liaisons": []
     }
   ]
 }

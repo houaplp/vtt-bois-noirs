@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<gpx version="1.1" creator="CartoExploreur 3D 1.15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.topografix.com/GPX/1/1" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+    <metadata>
+        <time>2021-04-01T07:06:40Z</time>
+        <bounds maxlat="45.891259974" maxlon="3.754311963" minlat="45.886155928" minlon="3.750932298" />
+    </metadata>
+    <trk>
+        <name>Liaison 24 --67</name>
+        <trkseg>
+            <trkpt lat="45.886155928" lon="3.754311963">
+                <ele>929.841553</ele>
+            </trkpt>
+            <trkpt lat="45.886609751" lon="3.754001555">
+                <ele>934.649902</ele>
+            </trkpt>
+            <trkpt lat="45.887200936" lon="3.753501411">
+                <ele>941.378052</ele>
+            </trkpt>
+            <trkpt lat="45.887543125" lon="3.753123684">
+                <ele>944.618347</ele>
+            </trkpt>
+            <trkpt lat="45.888108982" lon="3.752848362">
+                <ele>950.765076</ele>
+            </trkpt>
+            <trkpt lat="45.888477301" lon="3.752181377">
+                <ele>954.939758</ele>
+            </trkpt>
+            <trkpt lat="45.888887356" lon="3.751773169">
+                <ele>961.165039</ele>
+            </trkpt>
+            <trkpt lat="45.889518652" lon="3.751660583">
+                <ele>971.942566</ele>
+            </trkpt>
+            <trkpt lat="45.890016635" lon="3.751415702">
+                <ele>979.813354</ele>
+            </trkpt>
+            <trkpt lat="45.890492939" lon="3.751105828">
+                <ele>982.307495</ele>
+            </trkpt>
+            <trkpt lat="45.890876052" lon="3.751051268">
+                <ele>984.005920</ele>
+            </trkpt>
+            <trkpt lat="45.891259974" lon="3.750932298">
+                <ele>986.143250</ele>
+            </trkpt>
+            <trkpt lat="45.891259974" lon="3.750932298">
+                <ele>986.143250</ele>
+            </trkpt>
+        </trkseg>
+    </trk>
+</gpx>

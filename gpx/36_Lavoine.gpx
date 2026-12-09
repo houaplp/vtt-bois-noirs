@@ -1,0 +1,561 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<gpx version="1.1" creator="CartoExploreur 3D 1.15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.topografix.com/GPX/1/1" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+    <metadata>
+        <time>2025-12-04T22:02:57Z</time>
+        <bounds maxlat="45.979338259" maxlon="3.713242146" minlat="45.954315690" minlon="3.689956738" />
+    </metadata>
+    <trk>
+        <name>N36</name>
+        <trkseg>
+            <trkpt lat="45.961805639" lon="3.694303152">
+                <ele>963.000000</ele>
+            </trkpt>
+            <trkpt lat="45.961982832" lon="3.694533334">
+                <ele>961.000000</ele>
+            </trkpt>
+            <trkpt lat="45.962256177" lon="3.694749234">
+                <ele>959.817627</ele>
+            </trkpt>
+            <trkpt lat="45.962141013" lon="3.694972177">
+                <ele>957.020325</ele>
+            </trkpt>
+            <trkpt lat="45.961396743" lon="3.695131148">
+                <ele>947.511658</ele>
+            </trkpt>
+            <trkpt lat="45.961768560" lon="3.696011279">
+                <ele>936.386414</ele>
+            </trkpt>
+            <trkpt lat="45.962033759" lon="3.696404931">
+                <ele>933.425659</ele>
+            </trkpt>
+            <trkpt lat="45.962298180" lon="3.696863081">
+                <ele>929.573547</ele>
+            </trkpt>
+            <trkpt lat="45.962515869" lon="3.697465230">
+                <ele>921.592102</ele>
+            </trkpt>
+            <trkpt lat="45.962623253" lon="3.697887234">
+                <ele>914.825073</ele>
+            </trkpt>
+            <trkpt lat="45.962769025" lon="3.698359115">
+                <ele>906.000000</ele>
+            </trkpt>
+            <trkpt lat="45.963010948" lon="3.698816721">
+                <ele>902.000000</ele>
+            </trkpt>
+            <trkpt lat="45.963074128" lon="3.699173119">
+                <ele>898.000000</ele>
+            </trkpt>
+            <trkpt lat="45.962981445" lon="3.699396615">
+                <ele>894.000000</ele>
+            </trkpt>
+            <trkpt lat="45.962493704" lon="3.698803872">
+                <ele>895.000000</ele>
+            </trkpt>
+            <trkpt lat="45.962163383" lon="3.698215048">
+                <ele>897.000000</ele>
+            </trkpt>
+            <trkpt lat="45.961696569" lon="3.697751869">
+                <ele>895.000000</ele>
+            </trkpt>
+            <trkpt lat="45.961312311" lon="3.697903611">
+                <ele>886.000000</ele>
+            </trkpt>
+            <trkpt lat="45.960949764" lon="3.698120401">
+                <ele>889.000000</ele>
+            </trkpt>
+            <trkpt lat="45.960406915" lon="3.698364966">
+                <ele>903.000000</ele>
+            </trkpt>
+            <trkpt lat="45.959841188" lon="3.698641214">
+                <ele>910.000000</ele>
+            </trkpt>
+            <trkpt lat="45.958895877" lon="3.698682244">
+                <ele>918.000000</ele>
+            </trkpt>
+            <trkpt lat="45.958220432" lon="3.698729975">
+                <ele>918.000000</ele>
+            </trkpt>
+            <trkpt lat="45.957570983" lon="3.698488067">
+                <ele>921.000000</ele>
+            </trkpt>
+            <trkpt lat="45.957120427" lon="3.698541384">
+                <ele>921.000000</ele>
+            </trkpt>
+            <trkpt lat="45.956491907" lon="3.698429016">
+                <ele>923.000000</ele>
+            </trkpt>
+            <trkpt lat="45.956222041" lon="3.698422314">
+                <ele>925.000000</ele>
+            </trkpt>
+            <trkpt lat="45.955788520" lon="3.698927593">
+                <ele>926.000000</ele>
+            </trkpt>
+            <trkpt lat="45.955508909" lon="3.699726962">
+                <ele>928.000000</ele>
+            </trkpt>
+            <trkpt lat="45.955275051" lon="3.700462957">
+                <ele>929.000000</ele>
+            </trkpt>
+            <trkpt lat="45.955042359" lon="3.701102217">
+                <ele>930.000000</ele>
+            </trkpt>
+            <trkpt lat="45.954566190" lon="3.701412890">
+                <ele>935.000000</ele>
+            </trkpt>
+            <trkpt lat="45.954315690" lon="3.701664672">
+                <ele>934.000000</ele>
+            </trkpt>
+            <trkpt lat="45.954514575" lon="3.701959891">
+                <ele>929.000000</ele>
+            </trkpt>
+            <trkpt lat="45.954872053" lon="3.702162304">
+                <ele>923.000000</ele>
+            </trkpt>
+            <trkpt lat="45.955231093" lon="3.702235749">
+                <ele>918.000000</ele>
+            </trkpt>
+            <trkpt lat="45.955723504" lon="3.702441528">
+                <ele>911.000000</ele>
+            </trkpt>
+            <trkpt lat="45.956170545" lon="3.702678433">
+                <ele>906.000000</ele>
+            </trkpt>
+            <trkpt lat="45.957289516" lon="3.703157860">
+                <ele>899.000000</ele>
+            </trkpt>
+            <trkpt lat="45.957652464" lon="3.702908873">
+                <ele>898.000000</ele>
+            </trkpt>
+            <trkpt lat="45.957794429" lon="3.702331838">
+                <ele>897.000000</ele>
+            </trkpt>
+            <trkpt lat="45.958880142" lon="3.701842804">
+                <ele>874.000000</ele>
+            </trkpt>
+            <trkpt lat="45.959022493" lon="3.701233509">
+                <ele>872.000000</ele>
+            </trkpt>
+            <trkpt lat="45.959542468" lon="3.701020664">
+                <ele>870.000000</ele>
+            </trkpt>
+            <trkpt lat="45.960195035" lon="3.701004646">
+                <ele>870.000000</ele>
+            </trkpt>
+            <trkpt lat="45.960647543" lon="3.700790115">
+                <ele>873.000000</ele>
+            </trkpt>
+            <trkpt lat="45.961100832" lon="3.700511089">
+                <ele>870.000000</ele>
+            </trkpt>
+            <trkpt lat="45.961466894" lon="3.700004096">
+                <ele>868.000000</ele>
+            </trkpt>
+            <trkpt lat="45.961718560" lon="3.699655535">
+                <ele>870.000000</ele>
+            </trkpt>
+            <trkpt lat="45.962003506" lon="3.700275490">
+                <ele>867.000000</ele>
+            </trkpt>
+            <trkpt lat="45.962493190" lon="3.700707006">
+                <ele>870.000000</ele>
+            </trkpt>
+            <trkpt lat="45.962918137" lon="3.700911120">
+                <ele>872.000000</ele>
+            </trkpt>
+            <trkpt lat="45.963455918" lon="3.701085787">
+                <ele>870.000000</ele>
+            </trkpt>
+            <trkpt lat="45.964083264" lon="3.701294944">
+                <ele>865.000000</ele>
+            </trkpt>
+            <trkpt lat="45.963536113" lon="3.701894216">
+                <ele>860.000000</ele>
+            </trkpt>
+            <trkpt lat="45.963039016" lon="3.702075382">
+                <ele>860.000000</ele>
+            </trkpt>
+            <trkpt lat="45.962564016" lon="3.702289350">
+                <ele>851.000000</ele>
+            </trkpt>
+            <trkpt lat="45.962338737" lon="3.702315996">
+                <ele>847.000000</ele>
+            </trkpt>
+            <trkpt lat="45.961936281" lon="3.702112434">
+                <ele>849.000000</ele>
+            </trkpt>
+            <trkpt lat="45.961729585" lon="3.702462106">
+                <ele>849.000000</ele>
+            </trkpt>
+            <trkpt lat="45.961410053" lon="3.702841220">
+                <ele>847.000000</ele>
+            </trkpt>
+            <trkpt lat="45.960849395" lon="3.702698228">
+                <ele>848.000000</ele>
+            </trkpt>
+            <trkpt lat="45.960531816" lon="3.702916105">
+                <ele>845.000000</ele>
+            </trkpt>
+            <trkpt lat="45.960413508" lon="3.703396991">
+                <ele>842.000000</ele>
+            </trkpt>
+            <trkpt lat="45.960403732" lon="3.704203135">
+                <ele>842.000000</ele>
+            </trkpt>
+            <trkpt lat="45.960243572" lon="3.704424929">
+                <ele>843.000000</ele>
+            </trkpt>
+            <trkpt lat="45.959878273" lon="3.704867390">
+                <ele>839.000000</ele>
+            </trkpt>
+            <trkpt lat="45.959312530" lon="3.705143568">
+                <ele>840.000000</ele>
+            </trkpt>
+            <trkpt lat="45.958764968" lon="3.705774994">
+                <ele>837.000000</ele>
+            </trkpt>
+            <trkpt lat="45.958600887" lon="3.706319224">
+                <ele>837.000000</ele>
+            </trkpt>
+            <trkpt lat="45.959137484" lon="3.706590665">
+                <ele>835.000000</ele>
+            </trkpt>
+            <trkpt lat="45.959697745" lon="3.706765938">
+                <ele>835.000000</ele>
+            </trkpt>
+            <trkpt lat="45.960365354" lon="3.707363219">
+                <ele>840.000000</ele>
+            </trkpt>
+            <trkpt lat="45.960670392" lon="3.708177238">
+                <ele>844.000000</ele>
+            </trkpt>
+            <trkpt lat="45.961252748" lon="3.708385340">
+                <ele>844.000000</ele>
+            </trkpt>
+            <trkpt lat="45.962060775" lon="3.708534581">
+                <ele>845.000000</ele>
+            </trkpt>
+            <trkpt lat="45.962981639" lon="3.708654393">
+                <ele>844.000000</ele>
+            </trkpt>
+            <trkpt lat="45.963676830" lon="3.708833076">
+                <ele>842.000000</ele>
+            </trkpt>
+            <trkpt lat="45.964258791" lon="3.709073445">
+                <ele>838.000000</ele>
+            </trkpt>
+            <trkpt lat="45.964341679" lon="3.709656162">
+                <ele>841.000000</ele>
+            </trkpt>
+            <trkpt lat="45.964590234" lon="3.709565612">
+                <ele>837.000000</ele>
+            </trkpt>
+            <trkpt lat="45.965117684" lon="3.708740102">
+                <ele>829.000000</ele>
+            </trkpt>
+            <trkpt lat="45.965577269" lon="3.707945138">
+                <ele>818.000000</ele>
+            </trkpt>
+            <trkpt lat="45.965987558" lon="3.707503776">
+                <ele>809.000000</ele>
+            </trkpt>
+            <trkpt lat="45.966370260" lon="3.707481086">
+                <ele>806.000000</ele>
+            </trkpt>
+            <trkpt lat="45.966705632" lon="3.707650768">
+                <ele>801.000000</ele>
+            </trkpt>
+            <trkpt lat="45.967028448" lon="3.708852440">
+                <ele>800.000000</ele>
+            </trkpt>
+            <trkpt lat="45.967296744" lon="3.708988194">
+                <ele>788.000000</ele>
+            </trkpt>
+            <trkpt lat="45.967638393" lon="3.708641887">
+                <ele>777.000000</ele>
+            </trkpt>
+            <trkpt lat="45.968045939" lon="3.708426265">
+                <ele>783.000000</ele>
+            </trkpt>
+            <trkpt lat="45.968559650" lon="3.708729462">
+                <ele>800.000000</ele>
+            </trkpt>
+            <trkpt lat="45.969069434" lon="3.709355173">
+                <ele>807.000000</ele>
+            </trkpt>
+            <trkpt lat="45.969329874" lon="3.710135954">
+                <ele>802.000000</ele>
+            </trkpt>
+            <trkpt lat="45.969432494" lon="3.710945047">
+                <ele>801.000000</ele>
+            </trkpt>
+            <trkpt lat="45.969554843" lon="3.711980465">
+                <ele>806.000000</ele>
+            </trkpt>
+            <trkpt lat="45.969770287" lon="3.712760136">
+                <ele>813.000000</ele>
+            </trkpt>
+            <trkpt lat="45.970329358" lon="3.713032261">
+                <ele>819.000000</ele>
+            </trkpt>
+            <trkpt lat="45.970979170" lon="3.713242146">
+                <ele>812.000000</ele>
+            </trkpt>
+            <trkpt lat="45.971476680" lon="3.713028804">
+                <ele>808.000000</ele>
+            </trkpt>
+            <trkpt lat="45.971980093" lon="3.712331670">
+                <ele>812.000000</ele>
+            </trkpt>
+            <trkpt lat="45.972532018" lon="3.711345375">
+                <ele>816.000000</ele>
+            </trkpt>
+            <trkpt lat="45.972764769" lon="3.710705955">
+                <ele>819.000000</ele>
+            </trkpt>
+            <trkpt lat="45.972950966" lon="3.710194414">
+                <ele>821.000000</ele>
+            </trkpt>
+            <trkpt lat="45.973611783" lon="3.709501178">
+                <ele>824.000000</ele>
+            </trkpt>
+            <trkpt lat="45.974040642" lon="3.709382863">
+                <ele>824.000000</ele>
+            </trkpt>
+            <trkpt lat="45.974179893" lon="3.709031450">
+                <ele>823.000000</ele>
+            </trkpt>
+            <trkpt lat="45.974489119" lon="3.707651845">
+                <ele>822.000000</ele>
+            </trkpt>
+            <trkpt lat="45.974606268" lon="3.707267608">
+                <ele>822.000000</ele>
+            </trkpt>
+            <trkpt lat="45.974567954" lon="3.706718164">
+                <ele>822.000000</ele>
+            </trkpt>
+            <trkpt lat="45.974759617" lon="3.705755034">
+                <ele>823.000000</ele>
+            </trkpt>
+            <trkpt lat="45.975059803" lon="3.705117248">
+                <ele>829.000000</ele>
+            </trkpt>
+            <trkpt lat="45.975562775" lon="3.704452251">
+                <ele>833.000000</ele>
+            </trkpt>
+            <trkpt lat="45.976241744" lon="3.704114279">
+                <ele>833.000000</ele>
+            </trkpt>
+            <trkpt lat="45.976574774" lon="3.704477502">
+                <ele>829.000000</ele>
+            </trkpt>
+            <trkpt lat="45.976798488" lon="3.704579880">
+                <ele>827.000000</ele>
+            </trkpt>
+            <trkpt lat="45.977314167" lon="3.704721810">
+                <ele>823.000000</ele>
+            </trkpt>
+            <trkpt lat="45.977515393" lon="3.704823629">
+                <ele>822.000000</ele>
+            </trkpt>
+            <trkpt lat="45.977945420" lon="3.704608501">
+                <ele>826.000000</ele>
+            </trkpt>
+            <trkpt lat="45.978361563" lon="3.703683170">
+                <ele>829.000000</ele>
+            </trkpt>
+            <trkpt lat="45.978718826" lon="3.702046498">
+                <ele>824.000000</ele>
+            </trkpt>
+            <trkpt lat="45.979089970" lon="3.701120014">
+                <ele>818.000000</ele>
+            </trkpt>
+            <trkpt lat="45.979325003" lon="3.700286932">
+                <ele>815.000000</ele>
+            </trkpt>
+            <trkpt lat="45.979338259" lon="3.699190195">
+                <ele>811.000000</ele>
+            </trkpt>
+            <trkpt lat="45.979072679" lon="3.698828662">
+                <ele>812.000000</ele>
+            </trkpt>
+            <trkpt lat="45.978872616" lon="3.698630093">
+                <ele>813.000000</ele>
+            </trkpt>
+            <trkpt lat="45.978561278" lon="3.698331961">
+                <ele>813.000000</ele>
+            </trkpt>
+            <trkpt lat="45.978456621" lon="3.697684039">
+                <ele>808.000000</ele>
+            </trkpt>
+            <trkpt lat="45.978260838" lon="3.697130656">
+                <ele>803.000000</ele>
+            </trkpt>
+            <trkpt lat="45.978103805" lon="3.697094493">
+                <ele>804.000000</ele>
+            </trkpt>
+            <trkpt lat="45.977336847" lon="3.697269051">
+                <ele>808.000000</ele>
+            </trkpt>
+            <trkpt lat="45.976505926" lon="3.697151632">
+                <ele>806.000000</ele>
+            </trkpt>
+            <trkpt lat="45.975650959" lon="3.697162678">
+                <ele>806.000000</ele>
+            </trkpt>
+            <trkpt lat="45.974796770" lon="3.697109214">
+                <ele>805.000000</ele>
+            </trkpt>
+            <trkpt lat="45.974438505" lon="3.696971268">
+                <ele>804.000000</ele>
+            </trkpt>
+            <trkpt lat="45.974125606" lon="3.696802186">
+                <ele>806.000000</ele>
+            </trkpt>
+            <trkpt lat="45.973951918" lon="3.696281661">
+                <ele>807.000000</ele>
+            </trkpt>
+            <trkpt lat="45.974007393" lon="3.695411923">
+                <ele>811.000000</ele>
+            </trkpt>
+            <trkpt lat="45.974169478" lon="3.695028778">
+                <ele>811.000000</ele>
+            </trkpt>
+            <trkpt lat="45.974042702" lon="3.694348103">
+                <ele>816.000000</ele>
+            </trkpt>
+            <trkpt lat="45.973760828" lon="3.693470012">
+                <ele>820.000000</ele>
+            </trkpt>
+            <trkpt lat="45.973429703" lon="3.692945607">
+                <ele>824.000000</ele>
+            </trkpt>
+            <trkpt lat="45.973097800" lon="3.692485715">
+                <ele>829.000000</ele>
+            </trkpt>
+            <trkpt lat="45.972679040" lon="3.691765579">
+                <ele>837.000000</ele>
+            </trkpt>
+            <trkpt lat="45.972529755" lon="3.691084375">
+                <ele>841.000000</ele>
+            </trkpt>
+            <trkpt lat="45.972395984" lon="3.690984282">
+                <ele>843.000000</ele>
+            </trkpt>
+            <trkpt lat="45.972191259" lon="3.691172799">
+                <ele>848.000000</ele>
+            </trkpt>
+            <trkpt lat="45.971787621" lon="3.691066040">
+                <ele>854.000000</ele>
+            </trkpt>
+            <trkpt lat="45.971320002" lon="3.690667345">
+                <ele>857.000000</ele>
+            </trkpt>
+            <trkpt lat="45.970850446" lon="3.690429917">
+                <ele>863.000000</ele>
+            </trkpt>
+            <trkpt lat="45.970403378" lon="3.690193048">
+                <ele>865.000000</ele>
+            </trkpt>
+            <trkpt lat="45.969978798" lon="3.689956738">
+                <ele>867.000000</ele>
+            </trkpt>
+            <trkpt lat="45.969481720" lon="3.690138033">
+                <ele>872.000000</ele>
+            </trkpt>
+            <trkpt lat="45.969030780" lon="3.690223682">
+                <ele>875.000000</ele>
+            </trkpt>
+            <trkpt lat="45.968891587" lon="3.690575110">
+                <ele>879.000000</ele>
+            </trkpt>
+            <trkpt lat="45.969019548" lon="3.691158959">
+                <ele>885.000000</ele>
+            </trkpt>
+            <trkpt lat="45.969550369" lon="3.691914073">
+                <ele>888.000000</ele>
+            </trkpt>
+            <trkpt lat="45.970101733" lon="3.692831015">
+                <ele>888.000000</ele>
+            </trkpt>
+            <trkpt lat="45.970406101" lon="3.693709600">
+                <ele>885.000000</ele>
+            </trkpt>
+            <trkpt lat="45.970207936" lon="3.695220973">
+                <ele>891.000000</ele>
+            </trkpt>
+            <trkpt lat="45.970110207" lon="3.695863775">
+                <ele>892.000000</ele>
+            </trkpt>
+            <trkpt lat="45.969988429" lon="3.696635023">
+                <ele>892.000000</ele>
+            </trkpt>
+            <trkpt lat="45.969842989" lon="3.697502463">
+                <ele>892.000000</ele>
+            </trkpt>
+            <trkpt lat="45.969856523" lon="3.698244803">
+                <ele>890.000000</ele>
+            </trkpt>
+            <trkpt lat="45.969871221" lon="3.698890389">
+                <ele>889.000000</ele>
+            </trkpt>
+            <trkpt lat="45.969978989" lon="3.699280201">
+                <ele>887.000000</ele>
+            </trkpt>
+            <trkpt lat="45.970106515" lon="3.699896333">
+                <ele>885.000000</ele>
+            </trkpt>
+            <trkpt lat="45.969836259" lon="3.699921874">
+                <ele>889.000000</ele>
+            </trkpt>
+            <trkpt lat="45.969147680" lon="3.699195018">
+                <ele>899.000000</ele>
+            </trkpt>
+            <trkpt lat="45.968526174" lon="3.698502106">
+                <ele>909.000000</ele>
+            </trkpt>
+            <trkpt lat="45.967792998" lon="3.697741918">
+                <ele>917.000000</ele>
+            </trkpt>
+            <trkpt lat="45.966950485" lon="3.696720963">
+                <ele>923.000000</ele>
+            </trkpt>
+            <trkpt lat="45.966395653" lon="3.696094279">
+                <ele>926.000000</ele>
+            </trkpt>
+            <trkpt lat="45.966239397" lon="3.695993628">
+                <ele>928.000000</ele>
+            </trkpt>
+            <trkpt lat="45.965724097" lon="3.695819559">
+                <ele>931.000000</ele>
+            </trkpt>
+            <trkpt lat="45.965410808" lon="3.695682759">
+                <ele>933.000000</ele>
+            </trkpt>
+            <trkpt lat="45.964993234" lon="3.694865955">
+                <ele>941.000000</ele>
+            </trkpt>
+            <trkpt lat="45.964658620" lon="3.694631860">
+                <ele>947.000000</ele>
+            </trkpt>
+            <trkpt lat="45.964045982" lon="3.695068293">
+                <ele>952.000000</ele>
+            </trkpt>
+            <trkpt lat="45.963684994" lon="3.695156122">
+                <ele>955.000000</ele>
+            </trkpt>
+            <trkpt lat="45.963280971" lon="3.695081597">
+                <ele>958.000000</ele>
+            </trkpt>
+            <trkpt lat="45.962898272" lon="3.695104373">
+                <ele>958.000000</ele>
+            </trkpt>
+            <trkpt lat="45.962697815" lon="3.694938122">
+                <ele>959.000000</ele>
+            </trkpt>
+            <trkpt lat="45.962030528" lon="3.694308721">
+                <ele>963.000000</ele>
+            </trkpt>
+        </trkseg>
+    </trk>
+</gpx>

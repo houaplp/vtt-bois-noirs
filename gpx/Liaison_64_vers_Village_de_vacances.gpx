@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<gpx version="1.1" creator="CartoExploreur 3D 1.15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.topografix.com/GPX/1/1" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+    <metadata>
+        <time>2020-04-30T15:31:57Z</time>
+        <bounds maxlat="45.776082304" maxlon="3.807027276" minlat="45.772002824" minlon="3.797274519" />
+    </metadata>
+    <trk>
+        <name>Rte005-2</name>
+        <trkseg>
+            <trkpt lat="45.772002824" lon="3.797274519">
+                <ele>927.574158</ele>
+            </trkpt>
+            <trkpt lat="45.772532086" lon="3.798092221">
+                <ele>921.383301</ele>
+            </trkpt>
+            <trkpt lat="45.773130061" lon="3.798815326">
+                <ele>919.150757</ele>
+            </trkpt>
+            <trkpt lat="45.773733470" lon="3.799120683">
+                <ele>918.364197</ele>
+            </trkpt>
+            <trkpt lat="45.774290647" lon="3.799521260">
+                <ele>912.364868</ele>
+            </trkpt>
+            <trkpt lat="45.774548363" lon="3.800460382">
+                <ele>905.763489</ele>
+            </trkpt>
+            <trkpt lat="45.775029274" lon="3.801534047">
+                <ele>902.751770</ele>
+            </trkpt>
+            <trkpt lat="45.775240321" lon="3.802600539">
+                <ele>899.998291</ele>
+            </trkpt>
+            <trkpt lat="45.775226059" lon="3.803693180">
+                <ele>893.442322</ele>
+            </trkpt>
+            <trkpt lat="45.775233855" lon="3.804818556">
+                <ele>888.004944</ele>
+            </trkpt>
+            <trkpt lat="45.775421121" lon="3.805980875">
+                <ele>884.818726</ele>
+            </trkpt>
+            <trkpt lat="45.775638434" lon="3.806565341">
+                <ele>882.593323</ele>
+            </trkpt>
+            <trkpt lat="45.776082304" lon="3.807027276">
+                <ele>878.695068</ele>
+            </trkpt>
+        </trkseg>
+    </trk>
+</gpx>

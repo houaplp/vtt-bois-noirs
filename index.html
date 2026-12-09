@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Espace VTT-FFC du Massif des Bois Noirs</title>
+<title>Espace VTT des Bois Noirs</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -14,7 +14,7 @@
 <header class="top">
   <a class="brand" href="#accueil">
     <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40 L18 14 L26 28 L32 20 L44 40 Z" fill="currentColor"/><path d="M18 14 L22 21 L15 21 Z" fill="#fff" opacity=".85"/></svg>
-    <span><strong id="site-nom">Espace VTT-FFC du Massif des Bois Noirs</strong><small id="site-sous-titre"></small></span>
+    <span><strong id="site-nom">Espace VTT des Bois Noirs</strong><small id="site-sous-titre"></small></span>
   </a>
   <nav class="menu" aria-label="Menu principal">
     <a href="#accueil" data-vue="accueil">Accueil</a>
@@ -30,7 +30,7 @@
     <video id="hero-video" class="hero-video" autoplay muted loop playsinline preload="auto" poster="media/bandeau.jpg" aria-hidden="true"></video>
     <div class="hero-voile"></div>
     <div class="hero-contenu">
-      <h1 id="hero-titre">Espace VTT-FFC du Massif des Bois Noirs</h1>
+      <h1 id="hero-titre">Espace VTT des Bois Noirs</h1>
       <p class="hero-accroche" id="hero-accroche"></p>
       <ul class="hero-chiffres" id="hero-chiffres"></ul>
       <div class="hero-actions">
@@ -43,10 +43,17 @@
 
   <section class="section" id="les-parcours">
     <div class="conteneur">
-      <h2 class="titre-section">Les parcours</h2>
-      <p class="intro-section">Toutes les boucles avec leur distance, leur dénivelé et leur profil. Cliquez pour voir la fiche détaillée.</p>
-      <div class="cartes" id="cartes-parcours"></div>
-      <p class="centre"><a class="bouton" href="#carte">Voir tous les parcours sur la carte</a></p>
+      <h2 class="titre-section" id="titre-circuits">Les circuits VTT</h2>
+      <p class="intro-section">Tous les circuits, classés par lieu de départ. Un même circuit peut partir de plusieurs endroits. Cliquez sur un circuit pour voir sa fiche, son tracé et son profil.</p>
+      <p class="legende-tableau">
+        <span><span class="rond" style="--c:#d8312a">12</span> Numéro et difficulté du circuit</span>
+        <span><span class="eclair" style="--v:#1f6fd1"><svg viewBox="0 0 10 14" aria-hidden="true"><path d="M6 0 1 8h3.5L3.5 14 9 5.5H5.5Z"/></svg></span> Difficulté en VTT électrique</span>
+        <span><span class="barre"></span> Liaison</span>
+        <span><span class="barre autre"></span> Liaison vers un autre espace VTT</span>
+      </p>
+      <nav class="index-departs" id="index-departs" aria-label="Aller à un lieu de départ"></nav>
+      <div class="tableau-departs" id="tableau-departs"></div>
+      <p class="centre"><a class="bouton" href="#carte">Voir tous les circuits sur la carte</a></p>
     </div>
   </section>
 
@@ -90,6 +97,11 @@
 <main id="vue-carte" class="vue-carte" hidden>
   <aside class="panneau">
     <p class="totaux" id="totaux"></p>
+    <div class="mode-filtre" id="mode-filtre" role="group" aria-label="Niveau affiché dans les filtres" hidden>
+      <span>Niveau :</span>
+      <button type="button" data-mode="musculaire" aria-pressed="true">VTT musculaire</button>
+      <button type="button" data-mode="vae" aria-pressed="false">VTT électrique</button>
+    </div>
     <div class="filtres" id="filtres" role="group" aria-label="Filtrer par difficulté"></div>
     <p class="legende" id="legende"></p>
     <input id="recherche" type="search" placeholder="Rechercher un parcours, un départ…" aria-label="Rechercher">
@@ -111,6 +123,9 @@
       <h1 id="d-nom"></h1>
     </div>
     <p class="d-meta" id="d-meta"></p>
+    <p class="d-vae" id="d-vae" hidden></p>
+    <p class="d-departs" id="d-departs" hidden></p>
+    <p class="d-remarque" id="d-remarque" hidden></p>
   </div>
   <div class="detail-grille">
     <div class="minicarte-wrap"><div id="minicarte"></div></div>
@@ -134,7 +149,7 @@
 <p class="erreur" id="erreur" hidden></p>
 
 <footer class="pied">
-  <span id="pied-nom">Espace VTT-FFC du Massif des Bois Noirs</span> ·
+  <span id="pied-nom">Espace VTT des Bois Noirs</span> ·
   Fonds de carte © <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a> ·
   Les durées sont des estimations indicatives.
 </footer>

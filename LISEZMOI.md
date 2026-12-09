@@ -22,31 +22,52 @@ automatiquement sur la mini-carte de la fiche.
 ## Ajouter un parcours
 
 1. Copier le fichier GPX dans `gpx/` (ex. `gpx/montoncel.gpx`). Éviter espaces et accents dans le nom.
-2. Ajouter un bloc dans `parcours.json` :
+2. Vérifier que le circuit a son bloc dans `parcours.json` (les 78 circuits du tableau 2026 y sont déjà) :
 
 ```json
 {
-  "id": "montoncel",
-  "numero": 12,
-  "nom": "Le tour du Montoncel",
-  "gpx": "gpx/montoncel.gpx",
-  "depart": "Parking de ...",
-  "balisage": "Balises rouges n°12",
-  "description": "Texte libre de présentation."
+  "id": "1-le-col-de-st-thomas",
+  "numero": 1,
+  "nom": "Le Col de St Thomas",
+  "type": "Randonnée",
+  "couleur": "rouge",
+  "couleurVAE": "bleu",
+  "gpx": "gpx/1_Chausseterre.gpx",
+  "depart": "Chausseterre",
+  "secteur": "Loire Roannais Agglomération",
+  "distance": 19.5,
+  "denivele": 640,
+  "remarque": "",
+  "description": ""
 }
 ```
 
-- Couleur (vert, bleu, rouge, noir) : **calculée automatiquement d'après le dénivelé positif**.
-  Seuils réglables dans `parcours.json` → `site.seuilsDenivele` (par défaut `[400, 800, 1300]` :
-  vert < 400 m, bleu 400–800 m, rouge 800–1 300 m, noir ≥ 1 300 m).
-  Pour imposer une couleur à un parcours, ajouter `"difficulte": "rouge"` (ou vert, bleu, noir) dans son bloc.
-- Des flèches indiquent le sens de parcours : c'est le sens d'enregistrement du GPX.
-  Pour l'inverser, inverser le fichier GPX (fonction « inverser la trace » de la plupart des logiciels).
-- `id` : unique, sans espace ni accent ; il sert d'adresse de la fiche (`monsite.fr/#montoncel`).
-- `numero` (facultatif) : numéro affiché dans la pastille de couleur.
+- `gpx` : **numéro du circuit, `_`, commune(s) de départ avec les espaces remplacés par `_`, sans accent
+  ni apostrophe** (ex. `86_Chausseterre.gpx`, `20_St_Marcel_d_Urfe.gpx`), dans le dossier `gpx/`.
+  Seulement des lettres sans accent, des chiffres et `_` : cela évite les fichiers « introuvables »
+  à cause des accents (notamment depuis un Mac).
+  Le nom du fichier doit correspondre exactement (majuscules, accents, apostrophes compris).
+  La liste des 78 noms attendus est dans `noms_gpx.txt`.
+- Tant que le GPX d'un circuit n'est pas déposé, le circuit apparaît quand même dans la liste de la carte,
+  grisé, avec la mention « tracé à venir » et la distance et le dénivelé du tableau (`distance` en km,
+  `denivele` en m). Dès que le fichier est en ligne, le tracé, la fiche et le profil apparaissent, et
+  distance et dénivelé sont alors calculés depuis le GPX.
+- `type` : « Randonnée » ou « Enduro » (affiché dans la fiche pour l'enduro, et utilisable dans la recherche).
+- `remarque` : avertissement affiché en encadré dans la fiche (ex. « vérifier que le télésiège fonctionne »).
+- `secteur` : collectivité, pour information.
+- `id` : unique, sans espace ni accent ; il sert d'adresse de la fiche (`monsite.fr/#1-le-col-de-st-thomas`).
+- `couleur` : la difficulté du parcours, qui donne sa couleur sur la carte et dans les filtres :
+  `vert` (très facile), `bleu` (facile), `rouge` (difficile) ou `noir` (très difficile).
+- `couleurVAE` : la difficulté du même parcours pour un VTT à assistance électrique, mêmes valeurs.
+  Elle s'affiche en pastille « VAE », **sans changer la couleur du tracé**. Laisser `""` si le circuit
+  n'a pas de niveau VAE.
 - `duree` (facultatif) : texte libre, ex. `"3 h à 4 h"`. Sans ce champ, la durée est estimée
   automatiquement (13 km/h + 1 h pour 650 m de D+).
-- Distance, dénivelés et altitudes sont **calculés depuis le GPX** : rien à saisir.
+- Des flèches indiquent le sens de parcours : c'est le sens d'enregistrement du GPX.
+
+Accents dans les noms de fichiers : si un fichier déposé depuis un Mac n'est pas trouvé, le site essaie
+automatiquement l'autre façon d'écrire les accents. Si un tracé reste « à venir » alors que le fichier
+est en ligne, comparer son nom exact avec `noms_gpx.txt`.
 
 Attention à la syntaxe JSON : virgule entre deux blocs, pas de virgule après le dernier.
 
@@ -69,9 +90,55 @@ Copier tout le dossier tel quel chez n'importe quel hébergeur de site statique 
 hébergement mutualisé (OVH, o2switch… par FTP), GitHub Pages, Netlify, etc.
 Aucun serveur PHP ni base de données nécessaire.
 
+## Lieux de départ et liaisons (tableau de l'accueil)
+
+L'accueil présente les circuits **par lieu de départ**, comme le panneau de l'espace VTT, et la liste
+de la carte est groupée de la même façon. Tout est décrit dans `parcours.json` → `stations` :
+
+```json
+{
+  "nom": "Lavoine",
+  "dept": "03",
+  "depart": "au foyer de ski",
+  "circuits": [22, 34, 35, 36, 53, 55, 71],
+  "liaisons": [
+    { "nom": "Liaison vers Espace VTT Vichy Montagne Bourbonnaise", "versAutreEspace": true }
+  ]
+}
+```
+
+- `circuits` : les numéros des circuits qui partent de là, dans l'ordre d'affichage. Un même circuit
+  peut figurer sous plusieurs départs. L'ordre des départs dans la liste est l'ordre d'affichage.
+- `liaisons` : `nom`, `distance` (km), éventuellement `denivele` et `descente` (m), et `gpx` si la liaison
+  a un tracé. `"versAutreEspace": true` affiche la barre bleue (liaison vers un autre espace VTT) au lieu
+  de la barre jaune.
+- `"enduro": true` : bandeau violet ; `note` : avertissement affiché en bas du bloc.
+- Les GPX de liaison s'appellent `Liaison_15_vers_5.gpx`, `Liaison_3_vers_20.gpx`… (dossier `gpx/`).
+  Sur la carte, les liaisons apparaissent en pointillés jaunes en même temps que les tracés.
+- Pour les circuits enduro, `descente` (dans le bloc du circuit) donne le dénivelé négatif affiché.
+
+Distance et dénivelé affichés sont ceux du tableau officiel (`distance`, `denivele`) ; le profil et les
+tracés viennent des GPX.
+
+## Affichage de la carte selon le zoom
+
+- Vue d'ensemble : un rond par point de départ, avec le nombre de circuits qui en partent
+  (les départs à moins de 500 m les uns des autres sont regroupés). Un clic zoome sur ce départ.
+- À partir du zoom `pastilles` : un rond par circuit, à sa couleur, avec son numéro ; quand plusieurs
+  circuits partent du même endroit, leurs ronds sont disposés en couronne. Un clic ouvre la fiche.
+- À partir du zoom `traces` : les tracés.
+- À partir du zoom `fleches` : les flèches de sens.
+
+Seuils réglables dans `parcours.json` → `site.zooms` (par défaut `{ "pastilles": 11, "traces": 13, "fleches": 14 }`).
+Pour repère : zoom 10 ≈ tout le massif, 13 ≈ une commune, 15 ≈ quelques rues.
+Au survol d'un circuit dans la liste, son tracé s'affiche même quand les tracés sont masqués.
+Seuls les circuits dont le GPX est en ligne apparaissent sur la carte (le point de départ est lu dans le GPX).
+
 ## Bon à savoir
 
-- Fonds de carte : serveurs publics d'OpenStreetMap, dont la politique d'usage convient à un site
+- Fonds de carte : le visiteur choisit entre « Plan OpenStreetMap », « Plan IGN », « Topographique »
+  (OpenTopoMap, avec courbes de niveau) et « Photos aériennes » (IGN), tous gratuits et sans clé, grâce au sélecteur en haut à droite de chaque carte ;
+  son choix est retenu pour sa visite suivante. Le plan OpenStreetMap utilise les serveurs publics d'OpenStreetMap, dont la politique d'usage convient à un site
   à fréquentation modeste. Si le trafic devient important, passer à un fournisseur de tuiles
   (ligne `const OSM = ...` dans `app.js`), par exemple un fond topo type OpenTopoMap.
 - Librairie de carte : Leaflet 1.9.4, chargée depuis cdnjs.
@@ -111,3 +178,23 @@ Pour un fichier plus léger, faire l'inverse.
 
 La vidéo démarre seule, sans son, en boucle. Un bouton permet de la mettre en pause, et elle reste
 arrêtée pour les visiteurs qui ont demandé à limiter les animations sur leur appareil.
+
+### Carte IGN au 1/25 000 (SCAN 25)
+
+Contrairement aux autres cartes IGN, le SCAN 25 n'est pas en accès libre : il faut une clé personnelle
+créée sur cartes.gouv.fr (rejoindre la communauté SCAN 25 depuis son espace personnel), et respecter
+les conditions de licence de l'IGN. Un site public consulté par tout le monde relève a priori de la
+« Licence Usage Numérique Grand Public », à voir avec l'IGN.
+
+Une fois la clé obtenue, la coller dans `parcours.json` :
+
+```json
+"site": {
+  ...
+  "cleIgnScan25": "votre-clé"
+}
+```
+
+Le choix « Carte IGN 1/25 000 » apparaît alors dans le sélecteur de fond. Tant que le champ est vide,
+il n'apparaît pas. Attention : la clé est visible par quiconque regarde le code du site ; à réserver
+à une clé prévue pour cet usage web (restreinte au domaine du site si cartes.gouv.fr le permet).
