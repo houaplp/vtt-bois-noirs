@@ -104,6 +104,7 @@ de la carte est groupée de la même façon. Tout est décrit dans `parcours.jso
   "nom": "Lavoine",
   "dept": "03",
   "depart": "au foyer de ski",
+  "position": [45.962004, 3.694179],
   "circuits": [22, 34, 35, 36, 53, 55, 71],
   "liaisons": [
     { "nom": "Liaison vers Espace VTT Vichy Montagne Bourbonnaise", "versAutreEspace": true }
@@ -113,6 +114,9 @@ de la carte est groupée de la même façon. Tout est décrit dans `parcours.jso
 
 - `circuits` : les numéros des circuits qui partent de là, dans l'ordre d'affichage. Un même circuit
   peut figurer sous plusieurs départs. L'ordre des départs dans la liste est l'ordre d'affichage.
+- `position` : latitude et longitude du lieu de départ. Sur la carte, chaque circuit a un rond numéroté
+  à **tous** les départs où il figure. Sans `position`, le rond est placé au premier point du GPX.
+- `horsCarte` (facultatif) : numéros listés dans le tableau de ce départ mais sans rond sur la carte à cet endroit.
 - `liaisons` : `nom`, `distance` (km), éventuellement `denivele` et `descente` (m), et `gpx` si la liaison
   a un tracé. `"versAutreEspace": true` affiche la barre bleue (liaison vers un autre espace VTT) au lieu
   de la barre jaune.
@@ -137,7 +141,7 @@ Seuils réglables dans `parcours.json` → `site.zooms` (réglage actuel `{ "pas
 La carte s'ouvre cadrée sur tous les points de départ, au moins au zoom `pastilles`.
 Pour repère : zoom 10 ≈ tout le massif, 13 ≈ une commune, 15 ≈ quelques rues.
 Au survol d'un circuit dans la liste, son tracé s'affiche même quand les tracés sont masqués.
-Seuls les circuits dont le GPX est en ligne apparaissent sur la carte (le point de départ est lu dans le GPX).
+Seuls les circuits dont le GPX est en ligne apparaissent sur la carte (les points de départ sont ceux de `stations` → `position`, à défaut le début du GPX).
 
 ## Bon à savoir
 
@@ -230,9 +234,11 @@ repliable « Rendez-vous passés ». Seuls les liens commençant par `https://` 
 Page `manifestations.html`, un onglet par manifestation (adresse `manifestations.html#<id>`). Pour en ajouter
 une, copier le bloc de la Randonnée Bois Noirs Oxygène et changer son `id` (sans espace ni accent).
 
+- `sections` : blocs affichés dans l'ordre, avec `titre`, `sousTitre`, `paragraphes` et `tableaux`
+  (chaque tableau : `titre` facultatif, `colonnes`, `lignes` ; une case vide `""` affiche un tiret).
 - `date`, `dateFin`, `lieu`, `paragraphes` (liste de textes), `infos` (encarts titre + texte),
   `parcours` (nom, distance en km, dénivelé en m, `gpx` facultatif → bouton de téléchargement),
-  `lienInscription`, `lienPage`, `contact`. Tout champ vide est masqué.
+  `lienInscription`, `lienPage` (texte du bouton : `texteLienPage`, sinon « En savoir plus »), `contact`. Tout champ vide est masqué.
 - Les GPX des manifestations vont dans `gpx/manifestations/`.
 
 ## Mise à jour du site et cache des navigateurs

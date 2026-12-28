@@ -2,10 +2,7 @@
   "site": {
     "nom": "Espace VTT-FFC du Massif des Bois Noirs",
     "sousTitre": "Allier · Loire · Puy-de-Dôme",
-    "centre": [
-      45.85,
-      3.72
-    ],
+    "centre": [45.85, 3.72],
     "zoom": 11,
     "cleIgnScan25": "",
     "zooms": {
@@ -1196,9 +1193,8 @@
       "nom": "Arconsat",
       "dept": "63",
       "depart": "Place St-Joseph (bas du bourg)",
-      "circuits": [
-        24
-      ],
+      "position": [45.888247, 3.712682],
+      "circuits": [24],
       "liaisons": [
         {
           "nom": "Liaison Caveau de Montlune",
@@ -1225,32 +1221,24 @@
       "nom": "Celles sur Durolle",
       "dept": "63",
       "depart": "au terrain de foot",
-      "circuits": [
-        43,
-        44
-      ],
+      "position": [45.854033, 3.635463],
+      "circuits": [43, 44],
       "liaisons": []
     },
     {
       "nom": "Cervières",
       "dept": "42",
       "depart": "Porte cochère nord",
-      "circuits": [
-        3,
-        13,
-        41,
-        42,
-        85
-      ],
+      "position": [45.848141, 3.77007],
+      "circuits": [3, 13, 41, 42, 85],
       "liaisons": []
     },
     {
       "nom": "Chabreloche",
       "dept": "63",
       "depart": "Place du groupe scolaire",
-      "circuits": [
-        21
-      ],
+      "position": [45.878304, 3.694622],
+      "circuits": [21],
       "liaisons": [
         {
           "nom": "Liaison N°21 vers N°24",
@@ -1263,37 +1251,24 @@
       "nom": "Chalmazel-Jeansagnière",
       "dept": "42",
       "depart": "terrain de sport",
-      "circuits": [
-        66
-      ],
+      "position": [45.700221, 3.852645],
+      "circuits": [66],
       "liaisons": []
     },
     {
       "nom": "Chalmazel-Jeansagnière",
       "dept": "42",
       "depart": "Station de ski à côté du télésiège",
-      "circuits": [
-        26,
-        27,
-        56,
-        57,
-        58,
-        59,
-        60,
-        66
-      ],
+      "position": [45.677322, 3.826615],
+      "circuits": [26, 27, 56, 57, 58, 59, 60, 66],
       "liaisons": []
     },
     {
       "nom": "Champoly",
       "dept": "42",
       "depart": "Place de la fontaine",
-      "circuits": [
-        3,
-        23,
-        68,
-        85
-      ],
+      "position": [45.857337, 3.83561],
+      "circuits": [3, 23, 68, 85],
       "liaisons": [
         {
           "nom": "Liaison N°3 vers N°20",
@@ -1306,13 +1281,8 @@
       "nom": "Chausseterre",
       "dept": "42",
       "depart": "au Plan d'eau et au Bourg",
-      "circuits": [
-        1,
-        8,
-        18,
-        67,
-        86
-      ],
+      "position": [45.897979, 3.788656],
+      "circuits": [1, 8, 18, 67, 86],
       "liaisons": [
         {
           "nom": "Liaison N°1-67 vers N°24",
@@ -1325,13 +1295,8 @@
       "nom": "Col de la Loge",
       "dept": "42",
       "depart": "",
-      "circuits": [
-        60,
-        61,
-        62,
-        63,
-        64
-      ],
+      "position": [45.742561, 3.779465],
+      "circuits": [60, 61, 62, 63, 64],
       "liaisons": [
         {
           "nom": "Liaison Village de vacances",
@@ -1344,10 +1309,8 @@
       "nom": "Col des Supeyres",
       "dept": "63",
       "depart": "",
-      "circuits": [
-        26,
-        27
-      ],
+      "position": [45.591987, 3.845379],
+      "circuits": [26, 27],
       "liaisons": [
         {
           "nom": "Liaison vers Espace VTT Ambert Crêtes du Forez",
@@ -1359,34 +1322,24 @@
       "nom": "Col du Béal",
       "dept": "63",
       "depart": "",
-      "circuits": [
-        26,
-        56,
-        60,
-        63,
-        65
-      ],
+      "position": [45.685182, 3.782456],
+      "circuits": [26, 56, 60, 63, 65],
       "liaisons": []
     },
     {
       "nom": "Juré",
       "dept": "42",
       "depart": "à côté de la Mairie",
-      "circuits": [
-        17
-      ],
+      "position": [45.883796, 3.890505],
+      "circuits": [17],
       "liaisons": []
     },
     {
       "nom": "La Loge des Gardes",
       "dept": "03",
       "depart": "Parking côté pistes de ski",
-      "circuits": [
-        50,
-        51,
-        52,
-        53
-      ],
+      "position": [46.005406, 3.799138],
+      "circuits": [50, 51, 52, 53],
       "liaisons": [
         {
           "nom": "Liaison N°50/51/52 vers N°15",
@@ -1399,11 +1352,8 @@
       "nom": "La Tuilière",
       "dept": "42",
       "depart": "Le Bourg",
-      "circuits": [
-        4,
-        5,
-        7
-      ],
+      "position": [45.94564, 3.801383],
+      "circuits": [4, 5, 7],
       "liaisons": [
         {
           "nom": "Liaison N°15 vers N°5",
@@ -1416,15 +1366,8 @@
       "nom": "Lavoine",
       "dept": "03",
       "depart": "au foyer de ski",
-      "circuits": [
-        22,
-        34,
-        35,
-        36,
-        53,
-        55,
-        71
-      ],
+      "position": [45.962004, 3.694179],
+      "circuits": [22, 34, 35, 36, 53, 55, 71],
       "liaisons": [
         {
           "nom": "Liaison vers Espace VTT Vichy Montagne Bourbonnaise",
@@ -1436,10 +1379,8 @@
       "nom": "Les Salles",
       "dept": "42",
       "depart": "Aire de jeux, sortie d'autoroute",
-      "circuits": [
-        11,
-        42
-      ],
+      "position": [45.847557, 3.796225],
+      "circuits": [11, 42],
       "liaisons": [
         {
           "nom": "Liaison N°42 vers N°24",
@@ -1452,13 +1393,8 @@
       "nom": "Noirétable",
       "dept": "42",
       "depart": "Plan d'eau",
-      "circuits": [
-        12,
-        13,
-        14,
-        41,
-        64
-      ],
+      "position": [45.807839, 3.769119],
+      "circuits": [12, 13, 14, 41, 64],
       "liaisons": [
         {
           "nom": "Liaison Village de vacances",
@@ -1471,12 +1407,8 @@
       "nom": "Saint-Nicolas-des-Biefs",
       "dept": "03",
       "depart": "La Verrerie",
-      "circuits": [
-        51,
-        52,
-        53,
-        54
-      ],
+      "position": [46.06797, 3.817288],
+      "circuits": [51, 52, 53, 54],
       "liaisons": [
         {
           "nom": "Liaison vers Espace VTT Vichy Montagne Bourbonnaise",
@@ -1488,9 +1420,8 @@
       "nom": "St Just en Chevalet",
       "dept": "42",
       "depart": "Stade, tennis, camping",
-      "circuits": [
-        15
-      ],
+      "position": [45.914366, 3.839755],
+      "circuits": [15],
       "liaisons": [
         {
           "nom": "Liaison N°15 vers N°50/51/52",
@@ -1508,10 +1439,8 @@
       "nom": "St Marcel d'Urfé",
       "dept": "42",
       "depart": "Place de l'église",
-      "circuits": [
-        2,
-        20
-      ],
+      "position": [45.872885, 3.88522],
+      "circuits": [2, 20],
       "liaisons": [
         {
           "nom": "Liaison N°20 vers N°3",
@@ -1524,105 +1453,72 @@
       "nom": "St Priest la Prugne",
       "dept": "42",
       "depart": "terrain de foot",
-      "circuits": [
-        6,
-        9,
-        53
-      ],
+      "position": [45.960386, 3.760134],
+      "circuits": [6, 9, 53],
       "liaisons": []
     },
     {
       "nom": "St Rémy sur Durolle",
       "dept": "63",
       "depart": "au Plan d'eau sur parking tennis",
-      "circuits": [
-        31,
-        32,
-        33,
-        48,
-        55
-      ],
+      "position": [45.897946, 3.602788],
+      "circuits": [31, 32, 33, 48, 55],
       "liaisons": []
     },
     {
       "nom": "St Romain d'Urfé",
       "dept": "42",
       "depart": "Salle des Fêtes",
-      "circuits": [
-        10,
-        69,
-        70
-      ],
+      "position": [45.887529, 3.829581],
+      "circuits": [10, 69, 70],
       "liaisons": []
     },
     {
       "nom": "St Victor Montvianeix",
       "dept": "63",
       "depart": "à La Trappe",
-      "circuits": [
-        28,
-        30,
-        55
-      ],
+      "position": [45.937501, 3.603908],
+      "circuits": [28, 30, 55],
       "liaisons": []
     },
     {
       "nom": "St Victor Montvianeix",
       "dept": "63",
       "depart": "à Pitelet",
-      "circuits": [
-        24,
-        25,
-        28
-      ],
+      "position": [45.939135, 3.63132],
+      "circuits": [24, 25, 28],
       "liaisons": []
     },
     {
       "nom": "Thiers",
       "dept": "63",
       "depart": "base de Loisir Iloa",
-      "circuits": [
-        45,
-        46,
-        47,
-        48,
-        49
-      ],
+      "position": [45.870272, 3.482189],
+      "circuits": [45, 46, 47, 48, 49],
       "liaisons": []
     },
     {
       "nom": "Viscomtat",
       "dept": "63",
       "depart": "Terrain de sport",
-      "circuits": [
-        16,
-        19,
-        37
-      ],
+      "position": [45.826534, 3.673731],
+      "circuits": [16, 19, 37],
       "liaisons": []
     },
     {
       "nom": "Vollore Montagne",
       "dept": "63",
       "depart": "Le Bourg",
-      "circuits": [
-        38,
-        39,
-        40,
-        29
-      ],
+      "position": [45.785582, 3.673684],
+      "circuits": [38, 39, 40, 29],
       "liaisons": []
     },
     {
       "nom": "Circuits Enduro VTT",
       "dept": "",
       "depart": "Station de Chalmazel",
-      "circuits": [
-        75,
-        76,
-        77,
-        78
-      ],
+      "position": [45.677322, 3.826615],
+      "circuits": [75, 76, 77, 78],
       "enduro": true,
       "note": "Pour ces 4 circuits : avant de partir, vérifier l'ouverture du télésiège (tél. station : 04 77 24 85 09)",
       "liaisons": [
@@ -1646,12 +1542,8 @@
       "nom": "Circuits Enduro VTT",
       "dept": "",
       "depart": "Col du Béal",
-      "circuits": [
-        75,
-        76,
-        77,
-        78
-      ],
+      "position": [45.685182, 3.782456],
+      "circuits": [75, 76, 77, 78],
       "enduro": true,
       "note": "Pour ces 4 circuits : avant de partir, vérifier l'ouverture du télésiège (tél. station : 04 77 24 85 09)",
       "liaisons": []
@@ -1660,9 +1552,8 @@
       "nom": "Circuits Enduro VTT",
       "dept": "",
       "depart": "Col de la Loge",
-      "circuits": [
-        79
-      ],
+      "position": [45.742561, 3.779465],
+      "circuits": [79],
       "enduro": true,
       "liaisons": []
     }

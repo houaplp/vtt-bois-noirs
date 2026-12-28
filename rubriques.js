@@ -79,6 +79,12 @@
   let manif = {};
   const manifs = () => (manif.manifestations || []).filter(m => m && m.id && m.titre);
   const idSur = t => String(t).toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+  // blocs d'une manifestation : titre, textes et tableaux (colonnes + lignes)
+  const tableauManif = t => `${t.titre ? `<h4>${esc(t.titre)}</h4>` : ''}<div class="manif-tableau"><table>
+      <thead><tr>${(t.colonnes || []).map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+      <tbody>${(t.lignes || []).map(l => `<tr>${l.map((v, i) => i ? `<td data-c="${esc((t.colonnes || [])[i])}">${esc(v) || '–'}</td>` : `<th scope="row">${esc(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const sectionManif = s => `<section class="manif-section"><h3>${esc(s.titre)}</h3>${s.sousTitre ? `<p class="ev-date">${esc(s.sousTitre)}</p>` : ''}${
+    (s.paragraphes || []).map(t => `<p class="manif-texte">${esc(t)}</p>`).join('')}${(s.tableaux || []).map(tableauManif).join('')}</section>`;
   function rendreManif() {
     $('manif-titre').textContent = manif.titre || 'Manifestations';
     $('manif-intro').textContent = manif.intro || '';
@@ -95,8 +101,9 @@
         quand && `<p class="ev-date">${quand}</p>`,
         ...(m.paragraphes || []).map(t => `<p class="manif-texte">${esc(t)}</p>`),
         infos.length && `<dl class="manif-infos">${infos.map(i => `<div><dt>${esc(i.titre)}</dt><dd>${esc(i.texte || '')}</dd></div>`).join('')}</dl>`,
+        ...(m.sections || []).filter(s => s && s.titre).map(sectionManif),
         parcoursM.length && `<h3>Parcours</h3><table class="manif-parcours"><tbody>${parcoursM.map(x => `<tr><td class="nom">${esc(x.nom)}</td><td class="km">${km(x.distance)}</td><td class="dp">${x.denivele ? fmtInt(x.denivele) + ' m D+' : ''}</td><td class="dl">${x.gpx ? `<a href="${esc(x.gpx)}" download>GPX</a>` : ''}</td></tr>`).join('')}</tbody></table>`,
-        (insc || page) && `<p class="manif-actions">${insc ? `<a class="bouton" href="${esc(insc)}" target="_blank" rel="noopener">S'inscrire</a>` : ''}${page ? `<a class="bouton secondaire" href="${esc(page)}" target="_blank" rel="noopener">En savoir plus</a>` : ''}</p>`,
+        (insc || page) && `<p class="manif-actions">${insc ? `<a class="bouton" href="${esc(insc)}" target="_blank" rel="noopener">S'inscrire</a>` : ''}${page ? `<a class="bouton secondaire" href="${esc(page)}" target="_blank" rel="noopener">${esc(m.texteLienPage || 'En savoir plus')}</a>` : ''}</p>`,
         m.contact && `<p class="manif-contact"><strong>Contact :</strong> ${insecable(esc(m.contact))}</p>`,
       ].filter(Boolean).join('');
       return `<div class="panneau-onglet" role="tabpanel" id="panneau-m-${idSur(m.id)}" aria-labelledby="onglet-m-${idSur(m.id)}" hidden><h2>${esc(m.titre)}</h2>${corps || '<p class="vide-onglet">Informations à venir.</p>'}</div>`;

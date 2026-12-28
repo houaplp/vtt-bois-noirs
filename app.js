@@ -229,7 +229,7 @@
   const coucheLiaisons = L.layerGroup();
   const coucheCompteurs = L.layerGroup(), couchePastilles = L.layerGroup(),
         coucheTraces = L.layerGroup(), coucheFleches = L.layerGroup();
-  const pastilles = {}; // id → marqueur numéroté
+  const pastilles = {}; // id → marqueurs numérotés (un par lieu de départ)
 
   function dessinerSurCarte(p) {
     const ll = p.pts.map(q => [q.lat, q.lon]);
@@ -245,26 +245,32 @@
     calques[p.id] = { trace, fond, trait, fleches: L.layerGroup(fleches(p.pts, coul, nbFleches)), depart: L.latLng(ll[0]) };
   }
 
-  // regroupe les circuits dont les départs sont à moins de 500 m les uns des autres
+  // lieux de départ d'un circuit : tous ceux où il figure dans parcours.json → stations
+  // (`position` du lieu) ; à défaut, le premier point de son GPX
+  function departsDe(p) {
+    const lieux = stationsDe(p)
+      .filter(st => Array.isArray(st.position) && !(st.horsCarte || []).includes(p.numero))
+      .map(st => ({ st, ll: L.latLng(st.position) }));
+    return lieux.length ? lieux : [{ st: stationsDe(p)[0] || null, ll: calques[p.id].depart }];
+  }
+
+  // regroupe les départs situés à moins de 500 m les uns des autres
   function grouperDeparts(liste) {
     const groupes = [];
-    for (const p of liste) {
-      const d = calques[p.id].depart;
-      const g = groupes.find(g => g.centre.distanceTo(d) < 500);
-      if (g) {
-        g.membres.push(p);
-        const n = g.membres.length;
-        g.centre = L.latLng((g.centre.lat * (n - 1) + d.lat) / n, (g.centre.lng * (n - 1) + d.lng) / n);
-      } else groupes.push({ centre: d, membres: [p] });
+    for (const p of liste) for (const { st, ll } of departsDe(p)) {
+      let g = groupes.find(g => g.centre.distanceTo(ll) < 500);
+      if (!g) groupes.push(g = { centre: ll, membres: [], lieux: [] });
+      if (!g.membres.includes(p)) g.membres.push(p);
+      if (st) g.lieux.push(st);
     }
     return groupes;
   }
 
   // nom du lieu de départ qui regroupe le plus de circuits du groupe
-  function nomDepart(membres) {
+  function nomDepart(lieux) {
     let meilleur = null, score = 0;
-    for (const st of stations) {
-      const k = membres.filter(p => st.circuits.includes(p.numero)).length;
+    for (const st of new Set(lieux)) {
+      const k = lieux.filter(x => x === st).length;
       if (k > score) { score = k; meilleur = st; }
     }
     return meilleur ? (meilleur.enduro ? `Enduro, ${meilleur.depart}` : meilleur.nom) + ' — ' : '';
@@ -272,6 +278,7 @@
 
   function majCarte() {
     for (const c of [coucheCompteurs, couchePastilles, coucheTraces, coucheFleches]) c.clearLayers();
+    for (const id in pastilles) delete pastilles[id];
     const liste = visibles();
     for (const g of grouperDeparts(liste)) {
       const n = g.membres.length;
@@ -282,7 +289,7 @@
       L.marker(g.centre, {
         icon: L.divIcon({ className: 'compteur', iconSize: [taille, taille], html: `<span>${n}</span>` }),
         title: `${n} circuit${n > 1 ? 's' : ''} au départ`, riseOnHover: true,
-      }).bindTooltip(`<b>${esc(nomDepart(g.membres))}${n} circuit${n > 1 ? 's' : ''} au départ</b><br>${noms}`, { direction: 'top', offset: [0, -taille / 2], className: 'tt' })
+      }).bindTooltip(`<b>${esc(nomDepart(g.lieux))}${n} circuit${n > 1 ? 's' : ''} au départ</b><br>${noms}`, { direction: 'top', offset: [0, -taille / 2], className: 'tt' })
         .on('click', () => {
           const b = L.latLngBounds([]);
           for (const p of g.membres) b.extend(calques[p.id].trace.getBounds());
@@ -304,7 +311,7 @@
           .on('mouseover', () => surligner(p.id, true))
           .on('mouseout', () => surligner(p.id, false))
           .addTo(couchePastilles);
-        pastilles[p.id] = m;
+        (pastilles[p.id] ||= []).push(m);
         coucheTraces.addLayer(calques[p.id].trace);
         coucheFleches.addLayer(calques[p.id].fleches);
       });
@@ -343,7 +350,7 @@
       if (carte.getZoom() < Z.traces) { if (oui) carte.addLayer(c.trace); else carte.removeLayer(c.trace); }
       if (oui) { c.fond.bringToFront(); c.trait.bringToFront(); }
     }
-    pastilles[id]?.getElement?.()?.classList.toggle('actif', oui);
+    for (const m of pastilles[id] || []) m.getElement()?.classList.toggle('actif', oui);
     for (const lien of document.querySelectorAll(`.liste a[data-id="${CSS.escape(id)}"]`)) lien.classList.toggle('survol', oui);
   }
 
@@ -433,7 +440,7 @@
   }
   let chargementFini = false;
   function cadrerTout() {
-    const departs = visibles().map(p => calques[p.id].depart);
+    const departs = visibles().flatMap(p => departsDe(p).map(x => x.ll));
     if (!departs.length) {
       if (!chargementFini) return;            // circuits pas encore chargés : on cadrera à la fin du chargement
       if (site.centre) carte.setView(site.centre, site.zoom || 12, { animate: false });
