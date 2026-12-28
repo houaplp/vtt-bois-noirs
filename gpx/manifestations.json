@@ -1,0 +1,72 @@
+{
+  "titre": "Manifestations",
+  "intro": "Les grands rendez-vous VTT de l'Espace VTT-FFC du Massif des Bois Noirs.",
+  "manifestations": [
+    {
+      "id": "bois-noirs-oxygene",
+      "titre": "Randonnée Bois Noirs Oxygène 2027",
+      "date": "2027-06-26",
+      "dateFin": "2027-06-27",
+      "lieu": "",
+      "paragraphes": [],
+      "infos": [],
+      "sections": [
+        {
+          "titre": "Trans' Bois-Noirs",
+          "sousTitre": "Samedi 26 et dimanche 27 juin",
+          "paragraphes": ["Deux boucles différentes de 100 km et 60 km sur deux jours.", "Randonnée libre non chronométrée au départ de Chausseterre (42). Parcours à plus de 90 % sur les chemins du Massif des Bois Noirs."],
+          "tableaux": [
+            {
+              "titre": "Samedi 26 juin",
+              "colonnes": ["Circuit", "Dénivelé", "Ravitaillements", "Horaires des départs"],
+              "lignes": [
+                ["100 km", "3 100 m", "5", "Groupé à 8h, libre de 8h15 à 8h30"],
+                ["60 km", "1 950 m", "3", "Groupé à 8h, libre de 8h15 à 8h30"]
+              ]
+            },
+            {
+              "titre": "Dimanche 27 juin",
+              "colonnes": ["Circuit", "Dénivelé", "Ravitaillements", "Horaires des départs"],
+              "lignes": [
+                ["100 km", "3 200 m", "6", "Groupé à 8h, libre de 8h15 à 9h"],
+                ["60 km", "2 000 m", "4", "Groupé à 8h, libre de 8h15 à 9h"]
+              ]
+            }
+          ]
+        },
+        {
+          "titre": "Semi-nocturne",
+          "sousTitre": "Samedi 26 juin",
+          "paragraphes": [
+            "Circuit de 20 km avec départ groupé à 20h, encadré par les membres du VTT Club des Bois Noirs.",
+            "Gratuite pour tous les pré-inscrits sur un circuit de la Bois Noirs Oxygène.",
+            "Âge minimum 16 ans, casque obligatoire, limitée à 40 participants."
+          ]
+        },
+        {
+          "titre": "Circuits VTT",
+          "sousTitre": "Dimanche 27 juin",
+          "tableaux": [
+            {
+              "colonnes": ["Circuit", "Dénivelé", "Ravitaillements", "Horaires des départs"],
+              "lignes": [
+                ["100 km", "3 200 m", "6", "Groupé à 7h30, libre de 7h45 à 8h30"],
+                ["80 km", "2 500 m", "5", "Groupé à 7h30, libre de 7h45 à 8h30"],
+                ["60 km", "2 000 m", "4", "Groupé à 7h30, libre de 7h15 à 9h"],
+                ["45 km", "1 400 m", "3", "Groupé à 8h30, libre de 8h45 à 10h30"],
+                ["34 km", "1 050 m", "2", "Groupé à 8h30, libre de 8h45 à 10h30"],
+                ["20 km", "550 m", "2", "De 8h à 12h"],
+                ["10 km", "230 m", "1", "De 8h à 12h"]
+              ]
+            }
+          ]
+        }
+      ],
+      "parcours": [],
+      "lienInscription": "",
+      "lienPage": "https://www.boisnoirs.fr",
+      "texteLienPage": "Plus d'infos : www.boisnoirs.fr",
+      "contact": ""
+    }
+  ]
+}
