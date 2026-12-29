@@ -404,3 +404,12 @@ body.sans-defilement{overflow:hidden}
 /* onglet actif : soulignement visible (la barre d'onglets défile, il ne doit pas déborder) */
 .onglets a{margin-bottom:0;border-bottom:0;box-shadow:inset 0 -3px 0 transparent}
 .onglets a[aria-selected=true]{box-shadow:inset 0 -3px 0 var(--accent)}
+
+/* logo de l'espace VTT, en haut à droite de la vidéo */
+.hero-logo{position:absolute;z-index:1;top:22px;right:max(2vw,16px);width:clamp(130px,14vw,200px);height:auto;filter:drop-shadow(0 3px 12px rgba(0,0,0,.45))}
+@media (max-width:960px){
+  .hero-logo{top:16px;right:14px;width:clamp(80px,25vw,150px)}
+  .hero-dga{justify-content:flex-start}
+  .hero-dga-membre{text-align:left}
+}
+@media (max-width:380px){img.hero-dga-logo{max-width:105px}.hero-dga{gap:8px}.hero-dga p{font-size:15px}}
