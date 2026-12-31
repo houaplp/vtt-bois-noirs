@@ -542,6 +542,7 @@
   let mini = null, miniCalque = null, curseur = null, courant = null;
 
   function afficherDetail(p) {
+    arretSuivi?.();
     courant = p;
     const d = DIFF[p.difficulte] || DIFF.import;
     montrerVue('detail');
@@ -605,6 +606,7 @@
   let garderVue = false; // vrai seulement pour le lien « ← Tous les parcours » d'une fiche
   let carteCadree = false;
   function afficherCarte() {
+    arretSuivi?.();
     courant = null;
     montrerVue('carte');
     window.scrollTo(0, 0);
@@ -623,8 +625,34 @@
     montrerVue('accueil');
     document.title = site.nom || 'Espace VTT';
     const cible = section && document.getElementById(section);
-    if (cible && !cible.hidden) requestAnimationFrame(() => cible.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-    else window.scrollTo(0, 0);
+    if (cible && !cible.hidden) allerA(cible);
+    else { arretSuivi?.(); window.scrollTo(0, 0); }
+  }
+
+  // place une section ou un lieu de départ en haut de l'écran. Pas de défilement animé : sur téléphone,
+  // il s'interrompt si la page bouge (vidéo, images, barre d'adresse) et s'arrête sur un autre lieu.
+  // La position est recalée pendant une seconde et demie, sauf si le visiteur touche l'écran.
+  let arretSuivi = null;
+  function allerA(cible) {
+    arretSuivi?.();
+    const fin = Date.now() + 1500;
+    const gestes = ['touchstart', 'wheel', 'keydown', 'pointerdown'];
+    let actif = true;
+    const arreter = () => { actif = false; arretSuivi = null; for (const g of gestes) window.removeEventListener(g, arreter); };
+    for (const g of gestes) window.addEventListener(g, arreter, { passive: true });
+    arretSuivi = arreter;
+    const entete = document.querySelector('.top');
+    const caler = () => {
+      if (!actif) return;
+      const marge = (getComputedStyle(entete).position === 'sticky' ? entete.offsetHeight : 0) + (cible.matches('.depart') ? 12 : 0);
+      const ecart = cible.getBoundingClientRect().top - marge;
+      if (Math.abs(ecart) > 1) window.scrollTo({ top: window.scrollY + ecart, behavior: 'instant' });
+      if (Date.now() < fin) requestAnimationFrame(caler); else arreter();
+    };
+    caler();
+    // le lieu demandé est encadré un moment, pour le repérer tout de suite
+    for (const e of document.querySelectorAll('.depart.vise')) e.classList.remove('vise');
+    if (cible.matches('.depart')) { void cible.offsetWidth; cible.classList.add('vise'); }
   }
 
   // une seule vue visible à la fois ; la vidéo ne tourne que sur l'accueil

@@ -233,8 +233,11 @@ h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0
 .index-departs a:hover{border-color:var(--foret)}
 .index-departs a.enduro{color:#3f3a8f}
 .index-departs a:focus-visible,.tableau-departs a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.tableau-departs{columns:2 520px;column-gap:24px}
-.depart{break-inside:avoid;margin:0 0 20px;background:#fff;border:1px solid var(--ligne);border-radius:10px;overflow:hidden;scroll-margin-top:90px}
+/* une seule colonne sur téléphone et tablette, sans mise en colonnes CSS */
+@media (min-width:1100px){.tableau-departs{columns:2 520px;column-gap:24px}}
+.depart{break-inside:avoid;margin:0 0 20px;background:#fff;border:1px solid var(--ligne);border-radius:10px;overflow:hidden}
+.depart.vise{animation:vise 3.5s ease-out}
+@keyframes vise{0%,60%{box-shadow:0 0 0 4px var(--accent)}100%{box-shadow:0 0 0 4px transparent}}
 .depart h3{margin:0;background:#1d7a3a;color:#fff;font:700 18px/1.2 "Barlow Condensed",Barlow,sans-serif;padding:8px 12px;text-align:center}
 .depart h3 span{font-weight:600;opacity:.92}
 .depart h3 span::before{content:"— "}
@@ -413,3 +416,11 @@ body.sans-defilement{overflow:hidden}
   .hero-dga-membre{text-align:left}
 }
 @media (max-width:380px){img.hero-dga-logo{max-width:105px}.hero-dga{gap:8px}.hero-dga p{font-size:15px}}
+
+/* le logo Destination Grand'R est un lien vers son site */
+.hero-dga-lien{display:block;width:100%;max-width:210px;border-radius:8px;transition:transform .15s}
+.hero-dga-lien:hover{transform:scale(1.04)}
+.hero-dga-lien:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+@media (max-width:960px){.hero-dga-lien{max-width:140px}}
+@media (max-width:380px){.hero-dga-lien{max-width:105px}}
+@media (prefers-reduced-motion:reduce){.hero-dga-lien{transition:none}}
